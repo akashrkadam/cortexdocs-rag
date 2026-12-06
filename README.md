@@ -335,6 +335,4 @@ Contributions, bug reports, and suggestions are welcome.
 3. Commit your changes with a clear message.
 4. Push the branch and open a Pull Request.
 
-## License
 
-No license has been added yet. If you intend to make this repository public and allow reuse, choose and add an open-source license before publishing.
