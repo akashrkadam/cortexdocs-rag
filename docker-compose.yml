@@ -1,0 +1,50 @@
+
+services:
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+
+    container_name: rag-api
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - .env
+
+    environment:
+      API_URL: http://api:8000
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+
+    volumes:
+      - ./data:/app/data
+      - ./chroma_db:/app/chroma_db
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    restart: unless-stopped
+
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+
+    container_name: rag-streamlit
+
+    ports:
+      - "8501:8501"
+
+    env_file:
+      - .env
+
+    environment:
+      API_URL: http://api:8000
+
+    depends_on:
+      - api
+
+    restart: unless-stopped

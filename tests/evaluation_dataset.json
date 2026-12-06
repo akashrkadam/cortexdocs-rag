@@ -1,0 +1,31 @@
+
+[
+  {
+    "question": "What is supervised learning?",
+    "expected_source_pages": [
+      {
+        "source": "ML_Notes.pdf",
+        "page": 12
+      }
+    ],
+    "expected_answer_keywords": [
+      "labeled",
+      "data"
+    ],
+    "reference_answer": "Supervised learning learns from labeled training data."
+  },
+  {
+    "question": "What is the difference between classification and regression?",
+    "expected_source_pages": [
+      {
+        "source": "ML_Notes.pdf",
+        "page": 15
+      }
+    ],
+    "expected_answer_keywords": [
+      "classification",
+      "regression"
+    ],
+    "reference_answer": "Classification predicts categories, while regression predicts continuous values."
+  }
+]

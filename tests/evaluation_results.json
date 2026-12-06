@@ -1,0 +1,42 @@
+{
+    "summary": {
+        "total_questions": 2,
+        "average_precision_at_k": 0.0,
+        "average_recall_at_k": 0.0,
+        "average_hit_rate_at_k": 0.0,
+        "average_keyword_coverage": 0.75,
+        "average_response_time_seconds": 63.0855450630188
+    },
+    "results": [
+        {
+            "question": "What is supervised learning?",
+            "answer": "According to the retrieved document context [S1], supervised learning is a type of machine learning where a \"teacher\" provides supervision to the algorithm in the form of desired outputs for each example that it learns from. This is also mentioned in [S4], which states that machine learning algorithms that learn from input/output pairs are called supervised learning algorithms.\n\nIn essence, supervised learning is used whenever we want to predict a certain outcome from a given input, and we have examples of input/output pairs. Our goal is to make accurate predictions for new, never-before-seen data.\n\nSource: [S1], [S4]",
+            "retrieval": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "hit_rate": 0.0
+            },
+            "keyword_coverage": 0.5,
+            "citations": {
+                "valid_citation_rate": 1.0,
+                "expected_page_citation_rate": 0.0
+            },
+            "response_time_seconds": 52.618906021118164
+        },
+        {
+            "question": "What is the difference between classification and regression?",
+            "answer": "According to the retrieved document context [S1], classification and regression are two major types of supervised machine learning problems.\n\nClassification is a type of supervised learning where the goal is to predict a class label, which is a choice from a predefined list of possibilities. In other words, classification is about assigning a label or category to a data point.\n\nOn the other hand, regression is a type of supervised learning where the goal is to predict a continuous value, such as a person's annual income or the yield of a corn farm. In regression, the predicted value is an amount, and can be any number in a given range.\n\nThe key difference between classification and regression is the type of output. In classification, the output is categorical and discrete, whereas in regression, the output is continuous and can take any value within a certain range.\n\nAs mentioned in [S2], a simple way to distinguish between classification and regression tasks is to ask whether there is some kind of continuity in the output. If there is continuity, then the problem is a regression problem.\n\nIt's also worth noting that linear models for classification might seem restrictive in low-dimensional spaces, only allowing for decision boundaries that are straight lines or planes. However, this is not the case for regression, where linear models can be used to predict continuous values.\n\nI hope this helps clarify the difference between classification and regression!",
+            "retrieval": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "hit_rate": 0.0
+            },
+            "keyword_coverage": 1.0,
+            "citations": {
+                "valid_citation_rate": 1.0,
+                "expected_page_citation_rate": 0.0
+            },
+            "response_time_seconds": 73.55218410491943
+        }
+    ]
+}

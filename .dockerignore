@@ -1,0 +1,16 @@
+
+rag_env/
+venv/
+__pycache__/
+*.pyc
+
+.git/
+.gitignore
+
+.env
+chroma_db/
+data/pdfs/
+
+.ipynb_checkpoints/
+.pytest_cache/
+*.log
