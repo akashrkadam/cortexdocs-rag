@@ -1,0 +1,924 @@
+[
+  {
+    "id": "ML01",
+    "question": "What is the main purpose of supervised learning?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 39
+      }
+    ],
+    "keywords": [
+      "input/output pairs",
+      "training set",
+      "new data",
+      "predictions"
+    ],
+    "reference_answer": "Supervised learning uses examples of input/output pairs to train a model so it can make accurate predictions for new, previously unseen data."
+  },
+  {
+    "id": "ML02",
+    "question": "How does classification differ from regression?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 39
+      },
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 40
+      }
+    ],
+    "keywords": [
+      "class label",
+      "predefined list",
+      "continuous number",
+      "classification",
+      "regression"
+    ],
+    "reference_answer": "Classification predicts a class label from a predefined set of possibilities, while regression predicts a continuous numerical value."
+  },
+  {
+    "id": "ML03",
+    "question": "What does it mean for a model to generalize?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 40
+      }
+    ],
+    "keywords": [
+      "unseen data",
+      "training set",
+      "test set",
+      "generalize"
+    ],
+    "reference_answer": "A model generalizes when it can make accurate predictions on new, unseen data that has characteristics similar to the training data."
+  },
+  {
+    "id": "ML04",
+    "question": "What is overfitting in supervised machine learning?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 42
+      }
+    ],
+    "keywords": [
+      "overfitting",
+      "training set",
+      "too complex",
+      "generalize"
+    ],
+    "reference_answer": "Overfitting occurs when a model fits the particular details of the training set too closely, performs well on that training data, but fails to generalize well to new data."
+  },
+  {
+    "id": "ML05",
+    "question": "What is underfitting, and how does it affect a model?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 42
+      }
+    ],
+    "keywords": [
+      "underfitting",
+      "too simple",
+      "variability",
+      "training data"
+    ],
+    "reference_answer": "Underfitting happens when a model is too simple to capture the aspects and variability in the data, so it performs poorly even on the training set."
+  },
+  {
+    "id": "ML06",
+    "question": "How does the basic one-nearest-neighbor algorithm make a prediction?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 49
+      }
+    ],
+    "keywords": [
+      "closest data point",
+      "training dataset",
+      "nearest neighbor",
+      "label"
+    ],
+    "reference_answer": "It finds the closest training data point to the new point and assigns the new point the known output or label of that nearest neighbor."
+  },
+  {
+    "id": "ML07",
+    "question": "How does k-nearest-neighbors classification decide the class when k is greater than one?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 50
+      }
+    ],
+    "keywords": [
+      "k neighbors",
+      "voting",
+      "majority class",
+      "label"
+    ],
+    "reference_answer": "It counts the classes among the k nearest training points and predicts the class that occurs most frequently."
+  },
+  {
+    "id": "ML08",
+    "question": "What happens to the k-NN decision boundary as the number of neighbors increases?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 52
+      }
+    ],
+    "keywords": [
+      "more neighbors",
+      "smoother decision boundary",
+      "lower model complexity"
+    ],
+    "reference_answer": "Considering more neighbors produces a smoother decision boundary and a simpler, lower-complexity model."
+  },
+  {
+    "id": "ML09",
+    "question": "How are decision trees described in the book?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 84
+      }
+    ],
+    "keywords": [
+      "hierarchy",
+      "if/else questions",
+      "classification",
+      "regression"
+    ],
+    "reference_answer": "Decision trees are models for classification and regression that learn a hierarchy of if/else questions leading to a decision."
+  },
+  {
+    "id": "ML10",
+    "question": "What does a node and a leaf represent in a decision tree?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 85
+      }
+    ],
+    "keywords": [
+      "node",
+      "question",
+      "terminal node",
+      "leaf",
+      "answer"
+    ],
+    "reference_answer": "A node represents a question or test, while a terminal node, also called a leaf, contains the answer."
+  },
+  {
+    "id": "ML11",
+    "question": "Why can decision trees be useful when features have different scales?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 97
+      }
+    ],
+    "keywords": [
+      "invariant to scaling",
+      "normalization",
+      "standardization",
+      "different scales"
+    ],
+    "reference_answer": "Decision trees are invariant to feature scaling, so they do not require normalization or standardization and can work with features on very different scales."
+  },
+  {
+    "id": "ML12",
+    "question": "How does a random forest reduce the overfitting associated with individual decision trees?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 97
+      },
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 99
+      }
+    ],
+    "keywords": [
+      "multiple decision trees",
+      "different datasets",
+      "averaging",
+      "overfitting"
+    ],
+    "reference_answer": "A random forest builds many different trees and combines their predictions; averaging trees that overfit in different ways reduces the overall amount of overfitting."
+  },
+  {
+    "id": "ML13",
+    "question": "What is bootstrap sampling when building a random forest?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 98
+      }
+    ],
+    "keywords": [
+      "randomly draw",
+      "with replacement",
+      "same sample",
+      "bootstrap sample"
+    ],
+    "reference_answer": "A bootstrap sample is created by repeatedly drawing data points at random with replacement, for as many draws as there are samples in the original dataset."
+  },
+  {
+    "id": "ML14",
+    "question": "What is the central operation performed by principal component analysis (PCA)?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 154
+      },
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 155
+      }
+    ],
+    "keywords": [
+      "rotate dataset",
+      "uncorrelated",
+      "variance",
+      "principal components"
+    ],
+    "reference_answer": "PCA rotates the dataset into new features that are statistically uncorrelated, ordered around directions that capture variance in the data."
+  },
+  {
+    "id": "ML15",
+    "question": "How can PCA reduce the dimensionality of a dataset?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 156
+      }
+    ],
+    "keywords": [
+      "retain subset",
+      "principal components",
+      "fewer dimensions",
+      "information"
+    ],
+    "reference_answer": "PCA reduces dimensionality by retaining only a subset of the principal components instead of all components or original features."
+  },
+  {
+    "id": "ML16",
+    "question": "What is one-hot encoding used for when preparing categorical variables?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 227
+      }
+    ],
+    "keywords": [
+      "categorical variable",
+      "binary features",
+      "0 and 1",
+      "one feature per category"
+    ],
+    "reference_answer": "One-hot encoding replaces a categorical variable with binary features, typically one feature for each possible category, using 1 for the matching category and 0 for the others."
+  },
+  {
+    "id": "ML17",
+    "question": "What is k-fold cross-validation, using five folds as an example?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 266
+      }
+    ],
+    "keywords": [
+      "five folds",
+      "partitioned",
+      "training set",
+      "test fold",
+      "repeated"
+    ],
+    "reference_answer": "The data is divided into five approximately equal folds. Five models are trained in turn, each using one fold for evaluation and the other four folds for training."
+  },
+  {
+    "id": "ML18",
+    "question": "What is one benefit and one drawback of cross-validation?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 268
+      }
+    ],
+    "keywords": [
+      "multiple splits",
+      "sensitivity",
+      "data use",
+      "computational cost"
+    ],
+    "reference_answer": "Cross-validation gives a more thorough view of performance across different splits and uses the data more effectively, but it costs more computation because multiple models are trained."
+  },
+  {
+    "id": "ML19",
+    "question": "How can preprocessing before cross-validation cause data leakage, and how do pipelines help?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 321
+      },
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 322
+      }
+    ],
+    "keywords": [
+      "data leakage",
+      "preprocessing",
+      "cross-validation",
+      "Pipeline",
+      "training portion"
+    ],
+    "reference_answer": "If preprocessing is fitted before cross-validation, information from validation folds can leak into the transformation and make results overly optimistic. A pipeline places preprocessing inside the model workflow so each fold fits transformations only on its training portion."
+  },
+  {
+    "id": "ML20",
+    "question": "What are the three main steps in a bag-of-words representation?",
+    "expected_sources": [
+      {
+        "source": "Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf",
+        "page": 342
+      }
+    ],
+    "keywords": [
+      "tokenization",
+      "vocabulary building",
+      "encoding",
+      "word counts"
+    ],
+    "reference_answer": "The three steps are tokenization, vocabulary building, and encoding each document by counting how often vocabulary words appear."
+  },
+  {
+    "id": "BOY01",
+    "question": "Where does Noah live, and who is his closest friend at the beginning of the story?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 1
+      }
+    ],
+    "keywords": [
+      "Noah",
+      "Bellhaven",
+      "coastal town",
+      "Sophie",
+      "best friend"
+    ],
+    "reference_answer": "Noah lives in the small coastal town of Bellhaven, and his childhood best friend is Sophie."
+  },
+  {
+    "id": "BOY02",
+    "question": "What unusual item arrives on Noah's desk, and what makes its handwriting unsettling?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 2
+      }
+    ],
+    "keywords": [
+      "black envelope",
+      "silver ink",
+      "letter",
+      "handwriting",
+      "Noah's own"
+    ],
+    "reference_answer": "A black envelope with his name in silver ink contains a letter written in handwriting that looks exactly like Noah's own."
+  },
+  {
+    "id": "BOY03",
+    "question": "What three instructions does the future Noah give in the letter?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 2
+      }
+    ],
+    "keywords": [
+      "abandoned railway station",
+      "red door",
+      "do not trust Sophie"
+    ],
+    "reference_answer": "He tells Noah to go to the abandoned railway station, find the red door, and not trust Sophie."
+  },
+  {
+    "id": "BOY04",
+    "question": "What clue on the letter connects it to Noah's missing father?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 2
+      },
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 3
+      }
+    ],
+    "keywords": [
+      "spaceship drawing",
+      "birthday card",
+      "father"
+    ],
+    "reference_answer": "A tiny drawing of a spaceship matches the exact drawing Noah's father used to put on his birthday cards."
+  },
+  {
+    "id": "BOY05",
+    "question": "What does Noah find inside the abandoned station, and what opens the red door?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 3
+      },
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 4
+      }
+    ],
+    "keywords": [
+      "frozen clock",
+      "red door",
+      "date",
+      "November 28 2036"
+    ],
+    "reference_answer": "Noah finds a corridor with a red door and a clock frozen at 11:11. Entering the date November 28, 2036, from the letter opens the door."
+  },
+  {
+    "id": "BOY06",
+    "question": "What does the underground laboratory reveal about Noah and Sophie?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 5
+      }
+    ],
+    "keywords": [
+      "photographs",
+      "older Noah",
+      "Sophie",
+      "Subject Zero",
+      "countdown"
+    ],
+    "reference_answer": "The laboratory contains photographs of older versions of Noah and Sophie, labels Sophie as Subject Zero, and displays a countdown."
+  },
+  {
+    "id": "BOY07",
+    "question": "What is the Chronos Engine, and who invented it?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 6
+      },
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 7
+      }
+    ],
+    "keywords": [
+      "Dr Adrian Vale",
+      "Chronos Engine",
+      "time travel",
+      "information"
+    ],
+    "reference_answer": "The Chronos Engine is Dr. Adrian Vale's invention that can send information backward and forward through time."
+  },
+  {
+    "id": "BOY08",
+    "question": "Why is Noah's father trapped between timelines?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 7
+      }
+    ],
+    "keywords": [
+      "father",
+      "sacrificed",
+      "first fracture",
+      "trapped between timelines"
+    ],
+    "reference_answer": "Noah's father sacrificed himself to stop the first time fracture and became trapped between timelines."
+  },
+  {
+    "id": "BOY09",
+    "question": "What is the catastrophic future shown to Noah by his older self?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 8
+      }
+    ],
+    "keywords": [
+      "Bellhaven",
+      "disappearing",
+      "explosion",
+      "ocean"
+    ],
+    "reference_answer": "The video shows Bellhaven disappearing, buildings turning to dust, and the ocean rising into the sky, with Noah standing in the destruction."
+  },
+  {
+    "id": "BOY10",
+    "question": "What is Sophie's real name, and how is she related to Dr. Adrian Vale?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 9
+      }
+    ],
+    "keywords": [
+      "Sophia Vale",
+      "Dr Adrian Vale",
+      "daughter"
+    ],
+    "reference_answer": "Sophie's real name is Sophia Vale, and Dr. Adrian Vale is her father."
+  },
+  {
+    "id": "BOY11",
+    "question": "Why had Noah's father asked Sophie to stay close to Noah?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 9
+      },
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 10
+      }
+    ],
+    "keywords": [
+      "protect Noah",
+      "Dr Vale",
+      "laboratory",
+      "father's request"
+    ],
+    "reference_answer": "Noah's father asked Sophie to stay close to Noah to protect him and make sure he never found the laboratory."
+  },
+  {
+    "id": "BOY12",
+    "question": "What does Dr. Vale say he is trying to achieve when he confronts Noah and Sophie?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 11
+      },
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 12
+      }
+    ],
+    "keywords": [
+      "bring someone back",
+      "daughter",
+      "time travel"
+    ],
+    "reference_answer": "Dr. Vale says he is trying to fix everything and bring someone back; his motivation is to bring back his daughter."
+  },
+  {
+    "id": "BOY13",
+    "question": "What does Noah learn when he meets his father in the space between timelines?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 13
+      },
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 14
+      }
+    ],
+    "keywords": [
+      "father reunion",
+      "time fracture",
+      "daughter coma",
+      "reset timeline"
+    ],
+    "reference_answer": "Noah reunites with his father and learns that Dr. Vale's daughter survived the accident but was left in a coma; Vale's attempts to change the past threaten to erase everyone."
+  },
+  {
+    "id": "BOY14",
+    "question": "How many previous attempts had older Noah made to prevent the disaster?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 15
+      },
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 16
+      }
+    ],
+    "keywords": [
+      "forty-seven",
+      "letters",
+      "failed attempts"
+    ],
+    "reference_answer": "Older Noah had made forty-seven previous attempts, each time sending another letter to the past after failing."
+  },
+  {
+    "id": "GIRL01",
+    "question": "Who is Elara, and who raised her in the small town?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 1
+      }
+    ],
+    "keywords": [
+      "Elara",
+      "seventeen-year-old",
+      "grandmother Mira",
+      "cottage"
+    ],
+    "reference_answer": "Elara is a seventeen-year-old girl who lives with her grandmother Mira, who raised her in a cottage in the town."
+  },
+  {
+    "id": "BOY15",
+    "question": "How do Noah, Sophie, and Dr. Vale stop the Chronos Engine from causing the time fracture?",
+    "expected_sources": [
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 18
+      },
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 19
+      },
+      {
+        "source": "THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf",
+        "page": 20
+      }
+    ],
+    "keywords": [
+      "future vision",
+      "Sophie",
+      "emergency switch",
+      "lever",
+      "Dr Vale"
+    ],
+    "reference_answer": "Noah shows Dr. Vale the ruined future that would result from resetting time. When the machine begins activating, Noah and Dr. Vale struggle over the emergency lever, and Noah’s father intervenes. Sophie speaks to her father, who recognizes she is already with him; they pull the lever together."
+  },
+  {
+    "id": "GIRL02",
+    "question": "What three objects does Elara find in the wooden box beneath her bed?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 3
+      }
+    ],
+    "keywords": [
+      "silver key",
+      "folded map",
+      "letter"
+    ],
+    "reference_answer": "She finds a silver key, a folded map, and a letter addressed to her."
+  },
+  {
+    "id": "GIRL03",
+    "question": "What warning does the letter give Elara about the Shadow King?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 3
+      }
+    ],
+    "keywords": [
+      "last keeper",
+      "Seventh Star",
+      "true name",
+      "Shadow King"
+    ],
+    "reference_answer": "The letter says Elara is the last keeper of the Seventh Star and warns her never to let the Shadow King discover her true name."
+  },
+  {
+    "id": "GIRL04",
+    "question": "Who does Elara meet beside the river, and what does he recognize about her key?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 4
+      },
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 5
+      }
+    ],
+    "keywords": [
+      "Finn",
+      "silver key",
+      "lost kingdom",
+      "Aurelion"
+    ],
+    "reference_answer": "She meets a boy named Finn, who recognizes that the silver key belongs to the lost kingdom of Aurelion."
+  },
+  {
+    "id": "GIRL05",
+    "question": "What happened to the kingdom of Aurelion fifteen years earlier?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 6
+      }
+    ],
+    "keywords": [
+      "Shadow King",
+      "seven stars",
+      "disappeared",
+      "kingdom"
+    ],
+    "reference_answer": "The Shadow King attacked Aurelion seeking the seven stars; the stars disappeared and the kingdom vanished."
+  },
+  {
+    "id": "GIRL06",
+    "question": "Why does Finn say he was sent away from Aurelion?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 7
+      }
+    ],
+    "keywords": [
+      "Finn's father",
+      "royal guard",
+      "kingdom disappeared",
+      "last keeper"
+    ],
+    "reference_answer": "Finn's father, a royal guard, sent him away on the night the kingdom disappeared and told him to find the last keeper."
+  },
+  {
+    "id": "GIRL07",
+    "question": "How does Elara defeat the shadow hound in the forest?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 7
+      },
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 8
+      }
+    ],
+    "keywords": [
+      "silver key",
+      "golden light",
+      "shadow hound",
+      "smoke"
+    ],
+    "reference_answer": "Elara raises the silver key; it glows and releases a brilliant golden light that makes the shadow hound disappear into smoke."
+  },
+  {
+    "id": "GIRL08",
+    "question": "How does Elara open the hidden door beneath the oldest tree?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 8
+      },
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 9
+      }
+    ],
+    "keywords": [
+      "stone door",
+      "silver key",
+      "keyhole",
+      "oldest tree"
+    ],
+    "reference_answer": "She inserts the silver key into the keyhole in the stone door at the base of the oldest tree, causing it to open."
+  },
+  {
+    "id": "GIRL09",
+    "question": "Who are Elara's parents, according to the painting in the underground room?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 9
+      }
+    ],
+    "keywords": [
+      "Queen Seraphina",
+      "King Aldric",
+      "Keeper of the Seventh Star",
+      "Guardian of Aurelion"
+    ],
+    "reference_answer": "The painting identifies her mother as Queen Seraphina, Keeper of the Seventh Star, and her father as King Aldric, Guardian of Aurelion."
+  },
+  {
+    "id": "GIRL10",
+    "question": "Why was Seraphina trapped inside the oldest tree?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 10
+      }
+    ],
+    "keywords": [
+      "protect Elara",
+      "newborn daughter",
+      "oldest tree",
+      "sacrifice"
+    ],
+    "reference_answer": "Seraphina trapped herself inside the oldest tree as the cost of using the seven stars to protect Elara and send her to another world."
+  },
+  {
+    "id": "GIRL11",
+    "question": "Which six places does Seraphina identify as locations where the other stars are hidden?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 11
+      }
+    ],
+    "keywords": [
+      "Frozen Sea",
+      "City Beneath the Sand",
+      "Mountain of Echoes",
+      "Garden of Forgotten Souls",
+      "Island of Sleeping Giants",
+      "Palace of Broken Time"
+    ],
+    "reference_answer": "The six locations are the Frozen Sea, City Beneath the Sand, Mountain of Echoes, Garden of Forgotten Souls, Island of Sleeping Giants, and Palace of Broken Time."
+  },
+  {
+    "id": "GIRL12",
+    "question": "What does the ice dragon ask Elara, and why does it decide she is worthy of the first star?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 12
+      }
+    ],
+    "keywords": [
+      "dragon",
+      "power",
+      "bring home",
+      "people who lost everything",
+      "first star"
+    ],
+    "reference_answer": "The dragon asks what she wants. Elara says she wants to bring home the people who lost everything, rather than seek power, and the dragon judges her worthy."
+  },
+  {
+    "id": "GIRL13",
+    "question": "What truth does Finn reveal about Elara's father?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 14
+      }
+    ],
+    "keywords": [
+      "Aldric",
+      "Shadow King",
+      "forbidden magic",
+      "corrupted"
+    ],
+    "reference_answer": "Finn reveals that Aldric became the Shadow King after using forbidden magic; the magic corrupted him and made him a vessel for darkness."
+  },
+  {
+    "id": "GIRL14",
+    "question": "What condition must Elara face to obtain the second star in the City Beneath the Sand?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 15
+      },
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 16
+      }
+    ],
+    "keywords": [
+      "Keeper of Memories",
+      "sacrifice",
+      "memory",
+      "mirror"
+    ],
+    "reference_answer": "The Keeper of Memories says Elara must sacrifice a memory she loves, but the mirror reveals that the childhood memory she sees is not actually hers."
+  },
+  {
+    "id": "GIRL15",
+    "question": "What does the new purple star and the voice beyond the mountains suggest at the end of the story?",
+    "expected_sources": [
+      {
+        "source": "The Girl Who Found a Door at the End of the World.pdf",
+        "page": 28
+      }
+    ],
+    "keywords": [
+      "purple star",
+      "eighth kingdom",
+      "ancient door",
+      "new adventure"
+    ],
+    "reference_answer": "The purple star and the voice announcing the eighth kingdom suggest that a new kingdom and another adventure are beginning."
+  }
+]
