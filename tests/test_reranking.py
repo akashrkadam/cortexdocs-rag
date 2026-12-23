@@ -2,7 +2,6 @@ from unittest.mock import MagicMock, patch
 
 from src.reranking import ChunkReranker
 
-
 def sample_chunks():
     return [
         {
