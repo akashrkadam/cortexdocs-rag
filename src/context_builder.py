@@ -1,5 +1,16 @@
 
 def prepare_context(chunks):
+    """
+    Build LLM context and source references from retrieved chunks.
+
+    Chunks from the same PDF page share a source ID.
+
+    Args:
+        chunks: Retrieved document chunks containing text and metadata.
+
+    Returns:
+        Tuple containing the formatted context string and source mapping.
+    """
     context_parts = []
     sources = {}
 
@@ -12,7 +23,7 @@ def prepare_context(chunks):
         source = metadata["source"]
         page = metadata["page"]
 
-        # A source is uniquely identified by PDF + page
+        # A source is uniquely identified by PDF + page.
         source_key = (source, page)
 
         if source_key not in source_lookup:

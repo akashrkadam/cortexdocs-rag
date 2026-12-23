@@ -1,340 +1,447 @@
 # CortexDocs
-### Hybrid Retrieval-Augmented Generation for grounded PDF question answering
 
-CortexDocs is a Dockerized document-intelligence application that lets users upload PDF files, build a searchable knowledge base, and ask natural-language questions about the indexed content.
+### Hybrid Retrieval-Augmented Generation for Grounded PDF Question Answering
 
-It combines **dense vector retrieval**, **BM25 keyword search**, **Reciprocal Rank Fusion (RRF)**, and **Cross-Encoder reranking** before generating grounded answers with a locally served **Llama 3.2** model through Ollama. A Streamlit interface provides document management and streaming chat, while FastAPI exposes the RAG backend.
+CortexDocs is a Dockerized document-intelligence application that allows users to upload PDF documents, build a searchable knowledge base, and ask natural-language questions about their content.
 
-> **Project focus:** an end-to-end, locally runnable RAG system with explicit document indexing, hybrid retrieval, reranking, citations, conversational follow-ups, and Docker-based deployment.
+It combines **dense vector retrieval**, **BM25 keyword search**, **Reciprocal Rank Fusion (RRF)**, and **Cross-Encoder reranking** to retrieve relevant document passages before generating grounded answers using a locally served Llama model.
+
+The project focuses on improving retrieval quality through hybrid search, reranking, automated testing, and quantitative evaluation.
 
 ---
 
-## Highlights
+## Key Features
 
-- **PDF ingestion with page metadata** — extracts text page by page and retains source document and page information.
-- **Recursive chunking** — splits extracted text into overlapping chunks (default: 1,000 characters with 150-character overlap).
-- **Persistent vector storage** — stores document chunks in ChromaDB using `all-MiniLM-L6-v2` embeddings.
-- **Hybrid retrieval** — combines semantic dense retrieval and BM25 keyword retrieval.
-- **Reciprocal Rank Fusion** — merges the ranked retrieval results.
-- **Cross-Encoder reranking** — reranks candidate chunks for more relevant context.
-- **Context-grounded generation** — prompts Llama 3.2 to answer from retrieved document context.
-- **Source citations** — formats source references from retrieved chunk metadata.
-- **Conversational follow-ups** — uses recent chat history to rewrite follow-up questions.
-- **Streaming responses** — streams generated answer tokens from FastAPI to Streamlit.
-- **Document lifecycle controls** — explicitly process uploaded PDFs, replace the active knowledge base, or delete indexed documents.
-- **Docker Compose** — runs the FastAPI backend and Streamlit frontend as separate services.
+- **PDF ingestion:** Extracts text from PDF documents while preserving page-level metadata.
+- **Recursive text chunking:** Splits extracted text into overlapping chunks.
+- **Dense retrieval:** Uses sentence-transformer embeddings and ChromaDB for semantic search.
+- **Keyword retrieval:** Uses BM25 to retrieve passages based on lexical relevance.
+- **Hybrid search:** Combines dense and BM25 rankings using Reciprocal Rank Fusion.
+- **Cross-Encoder reranking:** Reorders retrieved candidates based on query-passage relevance.
+- **Grounded answers:** Uses retrieved document context to generate answers with citations.
+- **Streaming responses:** Supports streamed chat responses.
+- **Dockerized deployment:** Provides a containerized application environment.
+- **Automated testing:** Includes unit tests and retrieval evaluation experiments.
+
+---
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    U[User] --> UI[Streamlit UI]
-    UI -->|Upload PDFs / Ask question| API[FastAPI]
-    API --> ING[PDF ingestion]
-    ING --> CH[Page-aware chunking]
-    CH --> EMB[Sentence Transformers embeddings]
-    EMB --> DB[(ChromaDB)]
-
-    API --> Q[Question]
-    Q --> RW[Question rewriting]
-    RW --> D[Dense retrieval]
-    RW --> B[BM25 retrieval]
-    DB --> D
-    D --> RRF[Reciprocal Rank Fusion]
-    B --> RRF
-    RRF --> CE[Cross-Encoder reranking]
-    CE --> CTX[Context preparation + citations]
-    CTX --> LLM[Ollama / Llama 3.2]
-    LLM -->|Streaming answer| UI
+```text
+                 PDF Documents
+                       |
+                       v
+                PDF Ingestion
+                       |
+                       v
+                Text Extraction
+                       |
+                       v
+                Text Chunking
+                       |
+                       v
+              Embedding Generation
+                       |
+                       v
+                  ChromaDB
+                       |
+                       |
+User Question ----------+
+       |
+       v
++---------------------------+
+|     Hybrid Retrieval      |
+|                           |
+|  Dense Search             |
+|  BM25 Keyword Search      |
++---------------------------+
+             |
+             v
+      Reciprocal Rank
+         Fusion
+             |
+             v
+      Candidate Chunks
+             |
+             v
+      Cross-Encoder
+         Reranking
+             |
+             v
+       Top-K Context
+             |
+             v
+       Llama 3.2
+       (Ollama)
+             |
+             v
+     Grounded Answer
+       with Citations
 ```
 
-### Request flow
+---
 
-1. A user uploads one or more PDFs through Streamlit.
-2. FastAPI extracts page text, preserves document/page metadata, and creates overlapping chunks.
-3. The backend replaces the active ChromaDB collection with vectors for the newly processed PDFs and builds the BM25 index.
-4. For a question, the backend optionally rewrites it using recent conversation history.
-5. Dense retrieval and BM25 retrieve candidates; RRF fuses their rankings.
-6. A Cross-Encoder reranks the candidates and the best chunks are prepared as context.
-7. Ollama generates an answer from the retrieved context. Tokens are streamed to the UI and source references are displayed.
+## Technology Stack
 
-## Technology stack
-
-| Layer | Technologies |
+| Component | Technology |
 |---|---|
+| Programming language | Python |
 | Frontend | Streamlit |
-| Backend API | FastAPI, Uvicorn |
+| Backend API | FastAPI |
 | PDF processing | pypdf |
-| Chunking | LangChain text splitters |
-| Embeddings | Sentence Transformers — `all-MiniLM-L6-v2` |
-| Vector database | ChromaDB (persistent local storage) |
-| Keyword retrieval | BM25 (`rank-bm25`) |
-| Hybrid ranking | Reciprocal Rank Fusion (RRF) |
-| Reranking | Sentence Transformers Cross-Encoder — `cross-encoder/ms-marco-MiniLM-L-6-v2` |
-| LLM inference | Ollama — `llama3.2` |
-| Containerization | Docker, Docker Compose |
+| Text chunking | LangChain Text Splitters |
+| Embeddings | all-MiniLM-L6-v2 |
+| Vector database | ChromaDB |
+| Keyword retrieval | BM25 |
+| Hybrid fusion | Reciprocal Rank Fusion |
+| Reranking | Cross-Encoder |
+| Reranker model | cross-encoder/ms-marco-MiniLM-L-6-v2 |
+| LLM runtime | Ollama |
+| Language model | Llama 3.2 |
+| Testing | pytest |
+| Deployment | Docker and Docker Compose |
 
-## Repository structure
+---
+
+## Retrieval Pipeline
+
+CortexDocs uses a multi-stage retrieval pipeline.
+
+### 1. Dense Retrieval
+
+Documents are converted into vector embeddings using `all-MiniLM-L6-v2`.
+
+ChromaDB retrieves semantically similar document chunks for a given question.
+
+### 2. BM25 Keyword Retrieval
+
+BM25 retrieves passages based on keyword overlap and lexical relevance.
+
+This helps retrieve passages containing important terms that may not be represented strongly by semantic similarity alone.
+
+### 3. Reciprocal Rank Fusion
+
+Dense and BM25 results are combined using Reciprocal Rank Fusion (RRF).
+
+RRF combines rankings from multiple retrieval methods without requiring their raw scores to be directly comparable.
+
+### 4. Cross-Encoder Reranking
+
+The retrieved candidates are passed to a Cross-Encoder:
+
+`cross-encoder/ms-marco-MiniLM-L-6-v2`
+
+The model evaluates each question-passage pair and reorders the candidates according to relevance.
+
+### 5. Answer Generation
+
+The highest-ranked passages are supplied as context to the locally served Llama model.
+
+The application uses this context to generate document-grounded responses with source citations.
+
+---
+
+## Project Structure
 
 ```text
 CortexDocs/
-├── app.py                     # Streamlit frontend
-├── config.py                  # Central application configuration
-├── requirements.txt           # Python dependencies
-├── Dockerfile.api             # FastAPI image
-├── Dockerfile.streamlit       # Streamlit image
-├── docker-compose.yml         # Multi-container orchestration
-├── .env.example               # Example environment configuration
-├── .gitignore
+│
+├── backend/
+│   └── ...
+│
+├── frontend/
+│   └── ...
+│
 ├── src/
-│   ├── api.py                 # FastAPI routes and application lifecycle
-│   ├── ingestion.py           # PDF text extraction and page metadata
-│   ├── chunking.py            # Recursive chunking
-│   ├── vector_store.py        # ChromaDB operations
-│   ├── bm25_search.py         # BM25 index and retrieval
-│   ├── hybrid_search.py       # Dense + BM25 + RRF
-│   ├── reranking.py            # Cross-Encoder reranking
-│   ├── retrieval_pipeline.py  # Retrieval orchestration
-│   ├── context_builder.py     # Retrieved context preparation
-│   ├── query_rewriter.py      # Follow-up question rewriting
-│   ├── generation.py          # Ollama answer generation and streaming
-│   ├── citations.py           # Source citation formatting
-│   └── rag_pipeline.py        # RAG pipeline orchestration
+│   ├── ingestion.py
+│   ├── chunking.py
+│   ├── retrieval.py
+│   ├── bm25_search.py
+│   ├── hybrid_search.py
+│   └── reranking.py
+│
 ├── tests/
+│   ├── __init__.py
+│   ├── evaluate_rag.py
 │   ├── evaluation_dataset.json
+│   ├── evaluation_dataset_50.json
 │   ├── evaluation_results.json
-│   └── evaluate_rag.py
-├── data/
-│   └── pdfs/                  # Runtime PDF storage (not committed)
-└── chroma_db/                 # Runtime vector database (not committed)
+│   ├── test_bm25_search.py
+│   ├── test_chunking.py
+│   ├── test_hybrid_search.py
+│   ├── test_ingestion.py
+│   ├── test_reranking.py
+│   ├── test_retrieval.py
+│   └── test_retrieval_pipeline.py
+│
+├── evaluation_diagnostics/
+│   ├── BOY04_candidates.txt
+│   ├── BOY12_candidates.txt
+│   ├── ML03_candidates.txt
+│   └── ML09_candidates.txt
+│
+├── docker-compose.yml
+├── Dockerfile
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-## Prerequisites
+*The tree highlights the main application and evaluation components; consult the repository for the complete file structure.*
 
-Install the following before running the Docker deployment:
+---
 
-- [Git](https://git-scm.com/)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) with Docker Compose
-- [Ollama](https://ollama.com/) installed on the host machine
-- The `llama3.2` model downloaded in Ollama
+## Installation and Setup
 
-Pull the model:
+### Prerequisites
 
-```bash
-ollama pull llama3.2
-```
+- Python 3.11
+- Docker and Docker Compose
+- Ollama
+- Git
 
-Verify that Ollama is running:
+### Clone the Repository
 
 ```bash
-ollama list
-```
-
-Ollama's API should be available at `http://localhost:11434`.
-
-## Run with Docker Compose
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/<YOUR-GITHUB-USERNAME>/cortexdocs-rag.git
+git clone https://github.com/akashrkadam/cortexdocs-rag.git
 cd cortexdocs-rag
 ```
 
-### 2. Create your environment file
+### Configure Environment Variables
 
-Copy the example file:
+Create a local `.env` file using `.env.example` as a reference.
 
-**Windows PowerShell**
-```powershell
-Copy-Item .env.example .env
-```
-
-**macOS / Linux**
 ```bash
 cp .env.example .env
 ```
 
-The Docker Compose configuration supplies the container-specific Ollama and API addresses. Review `.env` if you want to change the model or retrieval settings.
+Configure the required application and model settings in `.env`.
 
-### 3. Start the application
+Do not commit your actual `.env` file.
 
-```bash
-docker compose up --build -d
-```
-
-Check the running containers:
+### Run with Docker Compose
 
 ```bash
-docker compose ps
+docker compose up --build
 ```
 
-View backend logs:
+Use the application URLs and port mappings configured in `docker-compose.yml`.
+
+### Run Tests Locally
+
+Create and activate a virtual environment, install the project's dependencies, and run:
 
 ```bash
-docker compose logs -f api
+pytest tests/ -v
 ```
 
-### 4. Open the application
+---
 
-| Service | URL |
-|---|---|
-| Streamlit frontend | http://localhost:8501 |
-| FastAPI backend | http://localhost:8000 |
-| FastAPI interactive API docs | http://localhost:8000/docs |
-
-### 5. Use CortexDocs
-
-1. Open the Streamlit frontend.
-2. Upload one or more PDF files in the sidebar.
-3. Select **Process documents** and wait for indexing to finish.
-4. Ask questions in the chat area.
-5. Expand the source section below an answer to inspect citations.
-6. Upload and process another selection to replace the currently indexed knowledge base.
-
-**Document lifecycle:** the backend intentionally does not index files automatically on startup. After a backend restart, upload and process the PDFs again to activate the in-memory retrieval pipeline. The persistent ChromaDB files remain on disk, but the active application session is initialized only by explicit processing.
-
-## Configuration
-
-The `.env.example` file contains the following settings:
-
-| Variable | Default | Purpose |
-|---|---|---|
-| `OLLAMA_MODEL` | `llama3.2` | Ollama model used for generation |
-| `OLLAMA_BASE_URL` | `http://host.docker.internal:11434` | Ollama API base URL for the Docker API container |
-| `API_URL` | `http://api:8000` | FastAPI URL used by the Streamlit container |
-| `CHROMA_PATH` | `chroma_db` | Persistent ChromaDB directory |
-| `CHROMA_COLLECTION` | `rag_documents` | ChromaDB collection name |
-| `EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | Sentence Transformers embedding model |
-| `CANDIDATE_K` | `20` | Number of retrieval candidates |
-| `FINAL_K` | `5` | Number of chunks passed to context preparation |
-| `OLLAMA_TIMEOUT` | `300` | Ollama request timeout in seconds |
-| `API_TIMEOUT` | `300` | API timeout setting |
-
-### Ollama networking note
-
-In the provided Docker Compose setup, Ollama runs on the host machine and the FastAPI container reaches it through `host.docker.internal:11434`.
-
-On Windows with Docker Desktop, this hostname is normally supported. If the API container cannot reach Ollama:
-
-1. Confirm Ollama is running on the host.
-2. Confirm `http://localhost:11434/api/tags` responds on the host.
-3. Test connectivity from the API container:
-
-```bash
-docker compose exec api python -c "import requests; r=requests.get('http://host.docker.internal:11434/api/tags', timeout=10); print(r.status_code); print(r.text[:500])"
-```
-
-Ollama may need to listen on an interface reachable from Docker, and host firewall rules may need to permit the connection. Do not expose the Ollama port to untrusted networks.
-
-## API endpoints
+## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/health` | Backend and active knowledge-base status |
-| `POST` | `/index` | Upload and process PDFs; replaces the active knowledge base |
-| `POST` | `/chat` | Generate a non-streaming answer |
-| `POST` | `/chat/stream` | Stream answer tokens and final citation metadata |
-| `DELETE` | `/documents` | Delete indexed documents and reset the knowledge base |
+| GET | `/health` | Checks backend health |
+| POST | `/index` | Processes PDF documents and indexes their content |
+| POST | `/chat` | Sends a question and receives an answer |
+| POST | `/chat/stream` | Streams a generated response |
+| DELETE | `/documents` | Deletes indexed documents |
 
-Open `http://localhost:8000/docs` for the interactive Swagger UI.
+**Important:** The current `/index` workflow replaces the active knowledge base with the newly processed document selection. It does not incrementally append new PDFs to the existing knowledge base.
 
-## Evaluation
+The active retrieval pipeline is maintained in memory. After a backend restart, PDFs need to be processed again.
 
-The repository includes an evaluation script and dataset under `tests/`.
+---
 
-Run the evaluation from the project environment after installing the dependencies and preparing the required document knowledge base:
+## Retrieval Evaluation
+
+A retrieval-focused benchmark was developed to evaluate the quality of the hybrid retrieval and reranking pipeline.
+
+Unlike an end-to-end answer-generation benchmark, this evaluation measures whether the system retrieves the expected document pages.
+
+### Evaluation Dataset
+
+The benchmark contains **50 manually prepared questions** across three PDF documents:
+
+1. Introduction to Machine Learning with Python
+2. The Boy Who Received a Letter from His Future Self
+3. The Girl Who Found a Door at the End of the World
+
+Dataset statistics:
+
+| Metric | Value |
+|---|---:|
+| Evaluation questions | 50 |
+| PDF documents | 3 |
+| Extracted text pages | 442 |
+| Indexed chunks | 1,009 |
+
+The benchmark uses expected source-page annotations to evaluate retrieval results.
+
+### Evaluation Metrics
+
+| Metric | Description |
+|---|---|
+| Precision@5 | Proportion of the top five retrieved results that match expected pages |
+| Recall@5 | Proportion of expected pages retrieved within the top five results |
+| Hit Rate@5 | Proportion of questions with at least one expected page in the top five |
+| MRR | Mean Reciprocal Rank of the first relevant retrieved chunk |
+| Candidate Recall@20 | Proportion of expected pages recovered in the initial top-20 candidate set |
+| Candidate Hit Rate@20 | Proportion of questions with at least one expected page in the top-20 candidates |
+
+Page-based metrics deduplicate matching source pages. MRR evaluates the rank of the first relevant chunk.
+
+### Baseline Results
+
+The baseline configuration uses:
+
+**Top 20 candidates → Cross-Encoder reranking → Top 5 results**
+
+| Metric | Result |
+|---|---:|
+| Precision@5 | 21.20% |
+| Recall@5 | 84.33% |
+| Hit Rate@5 | 92.00% |
+| MRR | 79.80% |
+| Candidate Recall@20 | 95.00% |
+| Candidate Hit Rate@20 | 98.00% |
+
+Average measured execution times:
+
+| Stage | Average time |
+|---|---:|
+| Candidate retrieval | 0.028 seconds |
+| Cross-Encoder reranking | 0.969 seconds |
+| Total retrieval and reranking | 0.997 seconds |
+
+These are measurements from the current evaluation environment and dataset, not guarantees of performance on arbitrary documents.
+
+---
+
+## Retrieval Experiments
+
+Several experiments were conducted to investigate retrieval quality and identify potential improvements.
+
+### Experiment 1: Candidate Retrieval Depth
+
+The initial candidate pool was increased to investigate whether retrieving more passages would improve the chance of finding relevant pages.
+
+| Candidate depth | Candidate Recall | Candidate Hit Rate |
+|---|---:|---:|
+| Top 20 | 95% | 98% |
+| Top 40 | 99% | 100% |
+| Top 60 | No further recall improvement | No further hit-rate improvement |
+
+**Observation:** Increasing candidate depth from 20 to 40 improved candidate recall. Increasing it further to 60 did not provide additional recall gains.
+
+### Experiment 2: Top-40 Candidates
+
+The pipeline was evaluated using:
+
+**Top 40 candidates → Cross-Encoder reranking → Top 5 results**
+
+The final retrieval metrics remained unchanged:
+
+| Metric | Result |
+|---|---:|
+| Precision@5 | 21.20% |
+| Recall@5 | 84.33% |
+| Hit Rate@5 | 92.00% |
+| MRR | 79.80% |
+
+However, reranking time increased to approximately 1.98–2.08 seconds.
+
+**Conclusion:** Increasing the candidate pool to 40 did not improve final Top-5 retrieval quality and increased latency. The Top-20 configuration was retained.
+
+### Experiment 3: Context-Aware Reranking
+
+An experimental reranking approach incorporated neighboring chunks from the same document and page as the candidate passage.
+
+Results:
+
+| Metric | Result |
+|---|---:|
+| Precision@5 | 20.80% |
+| Recall@5 | 82.33% |
+| Hit Rate@5 | 90.00% |
+| MRR | 80.50% |
+| Average reranking time | 1.415 seconds |
+
+**Conclusion:** Context-aware reranking slightly improved MRR but reduced Recall@5 and Hit Rate@5 while increasing execution time. It was therefore not adopted as the production default.
+
+### Query Wording Experiment
+
+Selected questions were tested with alternative wording while keeping the candidate retrieval results fixed.
+
+The experiment showed that query wording can affect reranking performance for individual questions. For example, an alternative wording improved the ranking of the expected page for ML03.
+
+However, the experiment did not identify a universal wording strategy. Some difficult questions continued to have relevant pages in the candidate set without being promoted into the final Top-5 results.
+
+---
+
+## Current Findings
+
+The experiments indicate that:
+
+- Hybrid retrieval successfully recovers most expected pages in its initial candidate set.
+- Cross-Encoder reranking is useful for ordering retrieved passages.
+- Increasing candidate depth does not necessarily improve final Top-5 results.
+- Query wording can influence individual retrieval outcomes.
+- Some relevant passages are retrieved but fail to receive sufficiently high reranking scores.
+- Further improvements should focus on reranking quality and difficult-query analysis rather than simply increasing candidate depth.
+
+The current default remains **Top 20 candidates followed by Cross-Encoder reranking to Top 5**.
+
+---
+
+## Current Scope and Limitations
+
+- The current indexing workflow replaces the active knowledge base instead of incrementally adding documents.
+- The active retrieval pipeline is maintained in memory and requires reprocessing after a backend restart.
+- Retrieval benchmark results are based on 50 questions and three evaluation PDFs.
+- The benchmark evaluates retrieval quality, not the factual correctness of generated answers.
+- The reported performance should not be interpreted as a universal accuracy guarantee.
+
+---
+
+## Future Improvements
+
+- Support incremental PDF indexing and persistent document collections.
+- Improve persistence and recovery of the retrieval pipeline.
+- Investigate difficult queries where relevant candidates are not promoted by the Cross-Encoder.
+- Explore alternative reranking strategies.
+- Expand the evaluation dataset with more documents and question types.
+- Evaluate end-to-end answer quality, citation correctness, and faithfulness.
+- Improve retrieval latency and resource utilization.
+
+---
+
+## Testing
+
+The project includes automated tests covering:
+
+- PDF ingestion
+- Text chunking
+- BM25 keyword retrieval
+- Dense retrieval
+- Reciprocal Rank Fusion
+- Cross-Encoder reranking
+- Retrieval pipeline integration
+
+Latest verified test run:
+
+```text
+32 passed in 12.11s
+```
+
+Run the complete test suite with:
 
 ```bash
-python tests/evaluate_rag.py
+pytest tests/ -v
 ```
 
-The evaluation code reports retrieval and answer-related measurements, including Precision@K, Recall@K, Hit Rate, keyword coverage, citation checks, and response time (depending on the configured evaluation cases).
-
-**Evaluation results depend on the evaluation dataset, source PDFs, model, and runtime environment.** Treat the included result file as an example run, not as a general performance guarantee. Expand the evaluation dataset and verify expected relevant chunks before drawing conclusions about retrieval quality.
-
-## Run locally without Docker (development)
-
-1. Create and activate a Python 3.11 virtual environment.
-2. Install dependencies:
-
-```bash
-python -m venv rag_env
-```
-
-**Windows PowerShell**
-```powershell
-.\rag_env\Scripts\Activate.ps1
-```
-
-**macOS / Linux**
-```bash
-source rag_env/bin/activate
-```
-
-```bash
-pip install -r requirements.txt
-```
-
-3. Ensure Ollama is running and `llama3.2` is available.
-4. Set local development values in `.env`:
-
-```dotenv
-OLLAMA_MODEL=llama3.2
-OLLAMA_BASE_URL=http://localhost:11434
-API_URL=http://127.0.0.1:8000
-CHROMA_PATH=chroma_db
-CHROMA_COLLECTION=rag_documents
-EMBEDDING_MODEL=all-MiniLM-L6-v2
-CANDIDATE_K=20
-FINAL_K=5
-OLLAMA_TIMEOUT=300
-API_TIMEOUT=300
-```
-
-5. Start FastAPI in one terminal:
-
-```bash
-python -m uvicorn src.api:app --host 0.0.0.0 --port 8000
-```
-
-6. Start Streamlit in another terminal:
-
-```bash
-streamlit run app.py
-```
-
-7. Open http://localhost:8501 and upload/process PDFs.
-
-## Current scope and considerations
-
-- The current implementation is designed as a local/single-instance document assistant, not a multi-tenant hosted service.
-- The active BM25 index and RAG pipeline are held in FastAPI application memory; restart the backend and process the PDFs again to rebuild the active pipeline.
-- The configured PDF extraction uses text extraction through pypdf. Scanned/image-only PDFs may require OCR before their content can be searched.
-- The supplied Compose file runs the embedding and reranking components in the API container. Resource needs and first-start model downloads depend on the host machine and network.
-- Do not commit private PDFs, `.env` secrets, local ChromaDB files, virtual environments, or generated cache files.
-
-## Roadmap
-
-Potential next improvements:
-
-- Stage-by-stage latency profiling and RAG performance optimization
-- Embedding and query-result caching
-- Configurable chunking and retrieval parameters
-- Better evaluation coverage and regression tests
-- OCR support for scanned PDFs
-- Authentication, user isolation, and multi-user document workspaces
-- Production deployment with observability and resource limits
-
-## Contributing
-
-Contributions, bug reports, and suggestions are welcome.
-
-1. Fork the repository.
-2. Create a feature branch: `git checkout -b feature/your-feature`.
-3. Commit your changes with a clear message.
-4. Push the branch and open a Pull Request.
+---
 
 ## License
 
-No license has been added yet. If you intend to make this repository public and allow reuse, choose and add an open-source license before publishing.
+No license has currently been specified for this repository.

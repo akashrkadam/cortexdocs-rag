@@ -1,0 +1,459 @@
+QUESTION ID: ML03
+QUESTION: What does it mean for a model to generalize?
+EXPECTED PAGES: {('Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf', 40)}
+====================================================================================================
+
+Candidate rank: 1
+Rerank score: 3.6249918937683105
+Final rank: 2
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 42
+
+FULL CHUNK TEXT:
+uation on the test set. However, intuitively3 we expect simple models to generalize
+better to new data. If the rule was “People older than 50 want to buy a boat,” and this
+would explain the behavior of all the customers, we would trust it more than the rule
+involving children and marital status in addition to age. Therefore, we always want to
+find the simplest model. Building a model that is too complex for the amount of
+information we have, as our novice data scientist did, is called overfitting. Overfitting
+occurs when you fit a model too closely to the particularities of the training set and
+obtain a model that works well on the training set but is not able to generalize to new
+data. On the other hand, if your model is too simple—say, “Everybody who owns a
+house buys a boat”—then you might not be able to capture all the aspects of and vari‐
+ability in the data, and your model will do badly even on the training set. Choosing
+too simple a model is called underfitting.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 2
+Rerank score: 1.1178267002105713
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 40
+
+FULL CHUNK TEXT:
+different amounts of money; if our algorithm predicts $39,999 or $40,001 when it
+should have predicted $40,000, we don’t mind that much.
+By contrast, for the task of recognizing the language of a website (which is a classifi‐
+cation problem), there is no matter of degree. A website is in one language, or it is in
+another. There is no continuity between languages, and there is no language that is
+between English and French.1
+Generalization, Overfitting, and Underfitting
+In supervised learning, we want to build a model on the training data and then be
+able to make accurate predictions on new, unseen data that has the same characteris‐
+tics as the training set that we used. If a model is able to make accurate predictions on
+unseen data, we say it is able to generalize from the training set to the test set. We
+want to build a model that is able to generalize as accurately as possible.
+26 | Chapter 2: Supervised Learning
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 3
+Rerank score: -5.02462911605835
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 377
+
+FULL CHUNK TEXT:
+information from books, research papers, and online communities to find the para‐
+digms that best apply to your situation.
+Probabilistic Modeling, Inference, and Probabilistic Programming
+Most machine learning packages provide predefined machine learning models that
+apply one particular algorithm. However, many real-world problems have a particular
+structure that, when properly incorporated into the model, can yield much better-
+performing predictions. Often, the structure of a particular problem can be expressed
+using the language of probability theory. Such structure commonly arises from hav‐
+ing a mathematical model of the situation for which you want to predict. To under‐
+stand what we mean by a structured problem, consider the following example.
+Let’s say you want to build a mobile application that provides a very detailed position
+estimate in an outdoor space, to help users navigate a historical site. A mobile phone
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 4
+Rerank score: 1.5670900344848633
+Final rank: 4
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 42
+
+FULL CHUNK TEXT:
+ability in the data, and your model will do badly even on the training set. Choosing
+too simple a model is called underfitting.
+The more complex we allow our model to be, the better we will be able to predict on
+the training data. However, if our model becomes too complex, we start focusing too
+much on each individual data point in our training set, and the model will not gener‐
+alize well to new data.
+There is a sweet spot in between that will yield the best generalization performance.
+This is the model we want to find.
+The trade-off between overfitting and underfitting is illustrated in Figure 2-1.
+28 | Chapter 2: Supervised Learning
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 5
+Rerank score: -0.11779961735010147
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 141
+
+FULL CHUNK TEXT:
+'versicolor' 'setosa' 'versicolor' 'virginica' 'versicolor' 'versicolor']
+Summary and Outlook
+We started this chapter with a discussion of model complexity, then discussed gener‐
+alization, or learning a model that is able to perform well on new, previously unseen
+data. This led us to the concepts of underfitting, which describes a model that cannot
+capture the variations present in the training data, and overfitting, which describes a
+model that focuses too much on the training data and is not able to generalize to new
+data very well.
+We then discussed a wide array of machine learning models for classification and
+regression, what their advantages and disadvantages are, and how to control model
+complexity for each of them. We saw that for many of the algorithms, setting the right
+parameters is important for good performance. Some of the algorithms are also sensi‐
+tive to how we represent the input data, and in particular to how the features are
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 6
+Rerank score: 2.760244607925415
+Final rank: 3
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 268
+
+FULL CHUNK TEXT:
+the model needs to generalize well to all of the samples in the dataset for all of the
+cross-validation scores (and their mean) to be high.
+Having multiple splits of the data also provides some information about how sensi‐
+tive our model is to the selection of the training dataset. For the iris dataset, we saw
+accuracies between 90% and 100%. This is quite a range, and it provides us with an
+idea about how the model might perform in the worst case and best case scenarios
+when applied to new data.
+Another benefit of cross-validation as compared to using a single split of the data is
+that we use our data more effectively. When using train_test_split, we usually use
+75% of the data for training and 25% of the data for evaluation. When using five-fold
+cross-validation, in each iteration we can use four-fifths of the data (80%) to fit the
+model. When using 10-fold cross-validation, we can use nine-tenths of the data
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 7
+Rerank score: -4.114596843719482
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 74
+
+FULL CHUNK TEXT:
+Stronger regularization pushes coefficients more and more toward
+zero, though coefficients never become exactly zero. Inspecting the
+plot more closely, we can also see an interesting effect in the third
+coefficient, for “mean perimeter.” For C=100 and C=1, the coefficient
+is negative, while for C=0.001, the coefficient is positive, with a
+magnitude that is even larger than for C=1. Interpreting a model
+like this, one might think the coefficient tells us which class a fea‐
+ture is associated with. For example, one might think that a high
+“texture error” feature is related to a sample being “malignant.”
+However, the change of sign in the coefficient for “mean perimeter”
+means that depending on which model we look at, a high “mean
+perimeter” could be taken as being either indicative of “benign” or
+indicative of “malignant.” This illustrates that interpretations of
+coefficients of linear models should always be taken with a grain of
+salt.
+60 | Chapter 2: Supervised Learning
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 8
+Rerank score: -1.913114309310913
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 268
+
+FULL CHUNK TEXT:
+model. When using 10-fold cross-validation, we can use nine-tenths of the data
+(90%) to fit the model. More data will usually result in more accurate models.
+The main disadvantage of cross-validation is increased computational cost. As we are
+now training k models instead of a single model, cross-validation will be roughly k
+times slower than doing a single split of the data.
+It is important to keep in mind that cross-validation is not a way to
+build a model that can be applied to new data. Cross-validation
+does not return a model. When calling cross_val_score, multiple
+models are built internally, but the purpose of cross-validation is
+only to evaluate how well a given algorithm will generalize when
+trained on a specific dataset.
+Stratified k-Fold Cross-Validation and Other Strategies
+Splitting the dataset into k folds by starting with the first one-k-th part of the data, as
+described in the previous section, might not always be a good idea. For example, let’s
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 9
+Rerank score: -9.461846351623535
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 42
+
+FULL CHUNK TEXT:
+3 And also provably, with the right math.
+58 years old want to buy a boat, while all others don’t. While we can make up many
+rules that work well on this data, remember that we are not interested in making pre‐
+dictions for this dataset; we already know the answers for these customers. We want
+to know if new customers are likely to buy a boat. We therefore want to find a rule that
+will work well for new customers, and achieving 100 percent accuracy on the training
+set does not help us there. We might not expect that the rule our data scientist came
+up with will work very well on new customers. It seems too complex, and it is sup‐
+ported by very little data. For example, the “or is not divorced” part of the rule hinges
+on a single customer.
+The only measure of whether an algorithm will perform well on new data is the eval‐
+uation on the test set. However, intuitively3 we expect simple models to generalize
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 10
+Rerank score: -1.7038941383361816
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 59
+
+FULL CHUNK TEXT:
+Linear Models
+Linear models are a class of models that are widely used in practice and have been
+studied extensively in the last few decades, with roots going back over a hundred
+years. Linear models make a prediction using a linear function of the input features,
+which we will explain shortly.
+Linear models for regression
+For regression, the general prediction formula for a linear model looks as follows:
+ŷ = w[0] * x[0] + w[1] * x[1] + ... + w[p] * x[p] + b
+Here, x[0] to x[p] denotes the features (in this example, the number of features is p)
+of a single data point, w and b are parameters of the model that are learned, and ŷ is
+the prediction the model makes. For a dataset with a single feature, this is:
+ŷ = w[0] * x[0] + b
+which you might remember from high school mathematics as the equation for a line.
+Here, w[0] is the slope and b is the y-axis offset. For more features, w contains the
+slopes along each feature axis. Alternatively, you can think of the predicted response
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 11
+Rerank score: -6.747747421264648
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 41
+
+FULL CHUNK TEXT:
+2 In the real world, this is actually a tricky problem. While we know that the other customers haven’t bought a
+boat from us yet, they might have bought one from someone else, or they may still be saving and plan to buy
+one in the future.
+Usually we build a model in such a way that it can make accurate predictions on the
+training set. If the training and test sets have enough in common, we expect the
+model to also be accurate on the test set. However, there are some cases where this
+can go wrong. For example, if we allow ourselves to build very complex models, we
+can always be as accurate as we like on the training set.
+Let’s take a look at a made-up example to illustrate this point. Say a novice data scien‐
+tist wants to predict whether a customer will buy a boat, given records of previous
+boat buyers and customers who we know are not interested in buying a boat.2 The
+goal is to send out promotional emails to people who are likely to actually make a
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 12
+Rerank score: 1.1776608228683472
+Final rank: 5
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 143
+
+FULL CHUNK TEXT:
+how long they need to train, how easy it is to analyze the models, and how sensitive
+they are to the representation of the data.
+While we analyzed the consequences of different parameter settings for the algo‐
+rithms we investigated, building a model that actually generalizes well to new data in
+production is a bit trickier than that. We will see how to properly adjust parameters
+and how to find good parameters automatically in Chapter 6.
+First, though, we will dive in more detail into unsupervised learning and preprocess‐
+ing in the next chapter.
+Summary and Outlook | 129
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 13
+Rerank score: -3.8168020248413086
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 280
+
+FULL CHUNK TEXT:
+iris.data, iris.target, random_state=0)
+The grid_search object that we created behaves just like a classifier; we can call the
+standard methods fit, predict, and score on it.1 However, when we call fit, it will
+run cross-validation for each combination of parameters we specified in param_grid:
+In[27]:
+grid_search.fit(X_train, y_train)
+Fitting the GridSearchCV object not only searches for the best parameters, but also
+automatically fits a new model on the whole training dataset with the parameters that
+yielded the best cross-validation performance. What happens in fit is therefore
+equivalent to the result of the In[21] code we saw at the beginning of this section. The
+GridSearchCV class provides a very convenient interface to access the retrained
+model using the predict and score methods. To evaluate how well the best found
+parameters generalize, we can call score on the test set:
+In[28]:
+print("Test set score: {:.2f}".format(grid_search.score(X_test, y_test)))
+Out[28]:
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 14
+Rerank score: 0.951215922832489
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 266
+
+FULL CHUNK TEXT:
+Remember, the reason we split our data into training and test sets is that we are inter‐
+ested in measuring how well our model generalizes to new, previously unseen data.
+We are not interested in how well our model fit the training set, but rather in how
+well it can make predictions for data that was not observed during training.
+In this chapter, we will expand on two aspects of this evaluation. We will first intro‐
+duce cross-validation, a more robust way to assess generalization performance, and
+discuss methods to evaluate classification and regression performance that go beyond
+the default measures of accuracy and R2 provided by the score method.
+We will also discuss grid search, an effective method for adjusting the parameters in
+supervised models for the best generalization performance.
+Cross-Validation
+Cross-validation is a statistical method of evaluating generalization performance that
+is more stable and thorough than using a split into a training and a test set. In cross-
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 15
+Rerank score: -6.484747886657715
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 131
+
+FULL CHUNK TEXT:
+Figure 2-54. Heat map of the first layer weights in a neural network learned on the
+Breast Cancer dataset
+One possible inference we can make is that features that have very small weights for
+all of the hidden units are “less important” to the model. We can see that “mean
+smoothness” and “mean compactness,” in addition to the features found between
+“smoothness error” and “fractal dimension error,” have relatively low weights com‐
+pared to other features. This could mean that these are less important features or pos‐
+sibly that we didn’t represent them in a way that the neural network could use.
+We could also visualize the weights connecting the hidden layer to the output layer,
+but those are even harder to interpret.
+While the MLPClassifier and MLPRegressor provide easy-to-use interfaces for the
+most common neural network architectures, they only capture a small subset of what
+is possible with neural networks. If you are interested in working with more flexible
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 16
+Rerank score: -4.369951248168945
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 141
+
+FULL CHUNK TEXT:
+tive to how we represent the input data, and in particular to how the features are
+scaled. Therefore, blindly applying an algorithm to a dataset without understanding
+the assumptions the model makes and the meanings of the parameter settings will
+rarely lead to an accurate model.
+This chapter contains a lot of information about the algorithms, and it is not neces‐
+sary for you to remember all of these details for the following chapters. However,
+some knowledge of the models described here—and which to use in a specific situa‐
+tion—is important for successfully applying machine learning in practice. Here is a
+quick summary of when to use each model:
+Summary and Outlook | 127
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 17
+Rerank score: -7.873244285583496
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 311
+
+FULL CHUNK TEXT:
+over all classes. Accuracy for multiclass classification is again defined as the fraction
+of correctly classified examples. And again, when classes are imbalanced, accuracy is
+not a great evaluation measure. Imagine a three-class classification problem with 85%
+of points belonging to class A, 10% belonging to class B, and 5% belonging to class C.
+What does being 85% accurate mean on this dataset? In general, multiclass classifica‐
+tion results are harder to understand than binary classification results. Apart from
+accuracy, common tools are the confusion matrix and the classification report we saw
+in the binary case in the previous section. Let’s apply these two detailed evaluation
+methods on the task of classifying the 10 different handwritten digits in the digits
+dataset:
+In[63]:
+from sklearn.metrics import accuracy_score
+X_train, X_test, y_train, y_test = train_test_split(
+    digits.data, digits.target, random_state=0)
+lr = LogisticRegression().fit(X_train, y_train)
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 18
+Rerank score: -2.5281429290771484
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 268
+
+FULL CHUNK TEXT:
+Benefits of Cross-Validation
+There are several benefits to using cross-validation instead of a single split into a
+training and a test set. First, remember that train_test_split performs a random
+split of the data. Imagine that we are “lucky” when randomly splitting the data, and
+all examples that are hard to classify end up in the training set. In that case, the test
+set will only contain “easy” examples, and our test set accuracy will be unrealistically
+high. Conversely, if we are “unlucky,” we might have randomly put all the hard-to-
+classify examples in the test set and consequently obtain an unrealistically low score.
+However, when using cross-validation, each example will be in the training set exactly
+once: each example is in one of the folds, and each fold is the test set once. Therefore,
+the model needs to generalize well to all of the samples in the dataset for all of the
+cross-validation scores (and their mean) to be high.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 19
+Rerank score: -1.953026533126831
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 52
+
+FULL CHUNK TEXT:
+boundary that follows the training data closely. Considering more and more neigh‐
+bors leads to a smoother decision boundary. A smoother boundary corresponds to a
+simpler model. In other words, using few neighbors corresponds to high model com‐
+plexity (as shown on the right side of Figure 2-1), and using many neighbors corre‐
+sponds to low model complexity (as shown on the left side of Figure 2-1). If you
+consider the extreme case where the number of neighbors is the number of all data
+points in the training set, each test point would have exactly the same neighbors (all
+training points) and all predictions would be the same: the class that is most frequent
+in the training set.
+Let’s investigate whether we can confirm the connection between model complexity
+and generalization that we discussed earlier. We will do this on the real-world Breast
+Cancer dataset. We begin by splitting the dataset into a training and a test set. Then
+38 | Chapter 2: Supervised Learning
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 20
+Rerank score: 3.6316308975219727
+Final rank: 1
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 31
+
+FULL CHUNK TEXT:
+measurements, we need to know whether it actually works—that is, whether we
+should trust its predictions.
+Unfortunately, we cannot use the data we used to build the model to evaluate it. This
+is because our model can always simply remember the whole training set, and will
+therefore always predict the correct label for any point in the training set. This
+“remembering” does not indicate to us whether our model will generalize well (in
+other words, whether it will also perform well on new data).
+To assess the model’s performance, we show it new data (data that it hasn’t seen
+before) for which we have labels. This is usually done by splitting the labeled data we
+have collected (here, our 150 flower measurements) into two parts. One part of the
+data is used to build our machine learning model, and is called the training data or
+training set. The rest of the data will be used to assess how well the model works; this
+is called the test data, test set, or hold-out set.
+
+----------------------------------------------------------------------------------------------------

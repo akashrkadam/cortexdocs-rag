@@ -1,0 +1,679 @@
+QUESTION ID: BOY04
+QUESTION: What clue on the letter connects it to Noah's missing father?
+EXPECTED PAGES: {('THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf', 2), ('THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf', 3)}
+====================================================================================================
+
+Candidate rank: 1
+Rerank score: 2.814459800720215
+Final rank: 1
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 24
+
+FULL CHUNK TEXT:
+He was married to Sophie.
+They had a little daughter named Lily.
+Life wasn't perfect.
+Sometimes things went wrong.
+Sometimes he missed his father.
+Sometimes he wondered what would have happened if everything had turned out
+differently.
+But he was happy.
+One evening, while cleaning an old cupboard, Noah discovered something strange.
+An envelope.
+Black.
+With silver writing.
+His name.
+His heart stopped.
+He opened it.
+Inside was a letter.
+Dear Noah,
+I know you don't believe in time travel.
+I didn't either.
+But I'm writing this from November 28, 2036.
+I'm you.
+And if you want your mother to survive the next seven days, you must do exactly what I
+tell you.
+Noah dropped the letter.
+He remembered.
+It was the exact same letter that had started everything.
+But how?
+He checked the date.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 2
+Rerank score: -1.0724716186523438
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 2
+
+FULL CHUNK TEXT:
+One rainy Thursday evening, Noah returned home from school and found something
+unusual lying on his bedroom desk.
+An envelope.
+It was black, with his name written in silver ink.
+He opened it.
+Inside was a single sheet of paper.
+The handwriting looked exactly like his own.
+It read:
+Dear Noah,
+I know you don't believe in time travel.
+I didn't either.
+But I'm writing this from November 28, 2036.
+I'm you.
+And if you want your mother to survive the next seven days, you must do exactly what I
+tell you.
+First, go to the abandoned railway station.
+Second, find the red door.
+Third, whatever happens, DO NOT TRUST SOPHIE.
+You have seven days.
+I'm sorry.
+—Noah.
+Noah read the letter again.
+Then a third time.
+He laughed.
+Someone was playing a joke.
+But then he noticed something.
+At the bottom of the paper was a tiny drawing.
+A little spaceship.
+Noah's father used to draw that exact spaceship on every birthday card he gave him.
+Nobody else knew about it.
+Nobody.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 3
+Rerank score: 0.04520648717880249
+Final rank: 5
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 16
+
+FULL CHUNK TEXT:
+"Then why are you telling me this?"
+"Because you deserve to choose."
+For the first time, Noah felt like someone was treating him like an adult.
+He looked at the two doors.
+Then he remembered Sophie.
+His mother.
+The town.
+And the future.
+He stepped toward the red door.
+His father grabbed his shoulder.
+"Son."
+Noah turned.
+"Yeah?"
+His father smiled.
+"Whatever happens, I'm proud of you."
+Noah entered.
+Chapter 9: The Forty-Eighth Noah
+Inside the red door was a room filled with mirrors.
+Forty-seven versions of Noah stood inside them.
+Some were teenagers.
+Some were adults.
+Some looked happy.
+Some looked broken.
+And one stood in the centre.
+The twenty-six-year-old Noah from the letter.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 4
+Rerank score: 1.931809425354004
+Final rank: 2
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 15
+
+FULL CHUNK TEXT:
+"The power to stop everything."
+"Then let's go."
+His father shook his head.
+"Only one person can enter."
+Noah frowned.
+"Why?"
+"Because the machine requires a person who exists in both timelines."
+Noah understood.
+His older self.
+The letter.
+The laboratory.
+The photographs.
+Everything had been leading to this.
+His father continued.
+"Your future self has been trying to stop the disaster for ten years. Every time he fails,
+he sends another letter to the past."
+"How many times?"
+His father looked away.
+"Forty-seven."
+Noah felt sick.
+Forty-seven different versions of himself had tried to save the world.
+And every single one had failed.
+"What happens if I enter the red door?"
+"You might never come back."
+Noah looked at his father.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 5
+Rerank score: -1.1624952554702759
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 21
+
+FULL CHUNK TEXT:
+Then...
+Everything moved again.
+The Chronos Engine went silent.
+The time fracture disappeared.
+The underground laboratory began collapsing.
+Noah grabbed Sophie's hand.
+His father led the way.
+Dr. Vale followed.
+They reached the surface just as the station collapsed behind them.
+Outside, the sun was rising.
+Noah looked at his phone.
+November 29, 2026.
+Only one day had passed.
+But he felt as if he had lived a thousand lifetimes.
+Sophie sat on the grass.
+"Well," she said, "that was a terrible school week."
+Noah laughed.
+His father sat beside him.
+For a long time, they watched the sunrise.
+Then Noah's father spoke.
+"There's something I need to tell you."
+Noah turned.
+"What?"
+"I can't stay."
+Noah's smile disappeared.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 6
+Rerank score: -3.081310510635376
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 7
+
+FULL CHUNK TEXT:
+His invention was called the Chronos Engine.
+It could send information backward and forward through time.
+At first, the discovery was celebrated.
+People believed the machine would change humanity forever.
+But Dr. Vale had a secret.
+He wanted to prevent his daughter's death.
+His daughter had died in a car accident in 2016.
+And he believed time travel could bring her back.
+He began experimenting.
+Eventually, he discovered that changing the past created something called a time
+fracture.
+A fracture could spread through reality, destroying entire timelines.
+And Noah's father had been one of the scientists working on the project.
+"Where is my father?" young Noah asked.
+The older Noah became silent.
+Then he answered.
+"He's inside the machine."
+"What?"
+"Your father sacrificed himself to stop the first fracture. He's been trapped between
+timelines for ten years."
+Noah stepped backward.
+"That's impossible."
+"I know."
+"You're telling me my father is alive?"
+"Yes."
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 7
+Rerank score: 0.38207846879959106
+Final rank: 4
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 13
+
+FULL CHUNK TEXT:
+He saw himself graduating.
+He saw Sophie crying.
+He saw his mother standing beside a grave.
+Then he saw his father.
+A man with brown hair and a familiar smile.
+"Dad?"
+The man turned.
+For a moment, neither moved.
+Then his father ran toward him.
+"Noah!"
+They hugged.
+Noah cried.
+He had imagined this moment thousands of times.
+He had imagined what he would say.
+How angry he would be.
+How many questions he would ask.
+But now that his father was standing in front of him, he could only say one thing.
+"I missed you."
+His father closed his eyes.
+"I missed you too, son."
+They sat together in the strange white space.
+His father explained that he had been trapped inside the time fracture.
+He had managed to send messages to the future Noah, but he couldn't escape.
+"Why didn't you come home?"
+"I tried."
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 8
+Rerank score: -1.4024022817611694
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 25
+
+FULL CHUNK TEXT:
+November 28, 2036.
+He looked toward the window.
+Outside, the sky was dark.
+And one by one, the stars began disappearing.
+His daughter entered the room.
+"Daddy?"
+Noah turned.
+"Yes, sweetheart?"
+She pointed toward the window.
+"Why is that star moving?"
+Noah looked up.
+A bright blue light was travelling across the sky.
+Then his phone rang.
+Unknown number.
+He answered.
+A familiar voice spoke.
+"Hello, Noah."
+His blood ran cold.
+It was his father's voice.
+"There's something I forgot to tell you."
+Noah couldn't speak.
+The voice continued.
+"The machine wasn't destroyed."
+A pause.
+"It was only waiting."
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 9
+Rerank score: -0.7516382932662964
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 9
+
+FULL CHUNK TEXT:
+"My real name is Sophia Vale."
+The name sounded familiar.
+Then Noah remembered.
+Dr. Adrian Vale.
+The scientist.
+Sophie continued.
+"Dr. Vale is my father."
+Noah couldn't believe it.
+"You lied to me?"
+"I was trying to protect you."
+"Protect me from what?"
+She looked at the screen.
+"From him."
+Noah shook his head.
+"You said you didn't know anything!"
+"I was told not to tell you."
+"By who?"
+Sophie hesitated.
+Then she whispered:
+"Your father."
+Noah's anger disappeared.
+"What?"
+Sophie explained that when Noah was seven, his father had discovered that Dr. Vale
+intended to destroy the timeline.
+He had secretly contacted Sophie, who was only seven at the time.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 10
+Rerank score: -2.105506420135498
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 10
+
+FULL CHUNK TEXT:
+He asked her to stay close to Noah.
+To protect him.
+And most importantly...
+To make sure Noah never found the laboratory.
+But something had gone wrong.
+The older Noah had sent the letter.
+And now the past was changing.
+Sophie looked at Noah.
+"I'm sorry."
+He stared at her for a long time.
+Then he asked:
+"Why does the letter say not to trust you?"
+Sophie looked frightened.
+"I don't know."
+Behind them, a computer suddenly beeped.
+A new message appeared.
+TIMELINE ALTERATION DETECTED.
+UNKNOWN SUBJECT ENTERING FACILITY.
+Then the laboratory doors slammed shut.
+Someone was coming.
+Chapter 6: The Man in the Black Suit
+A slow knocking echoed through the laboratory.
+Three knocks.
+Then a voice.
+"Children?"
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 11
+Rerank score: 1.0604345798492432
+Final rank: 3
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 1
+
+FULL CHUNK TEXT:
+always getting herself into trouble.
+Noah preferred staying indoors, reading mystery novels, and listening to music.
+His father had disappeared when Noah was seven.
+His mother refused to discuss it.
+And every year, on the same day, a mysterious package arrived at their house.
+It contained nothing but an old photograph.
+The photograph always showed the same place: an abandoned railway station
+outside town.
+Nobody knew who sent them.
+Nobody knew why.
+And nobody knew why Noah's mother cried whenever she saw them.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 12
+Rerank score: -0.5194931626319885
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 22
+
+FULL CHUNK TEXT:
+"What do you mean?"
+His father explained that although the fracture was gone, he had spent ten years
+existing outside normal time.
+His body couldn't remain in the present.
+He had only a little while before he would disappear.
+Noah shook his head.
+"No. We just got you back."
+"I know."
+"There's got to be another way."
+His father smiled.
+"Maybe there is. But I don't want you spending your life trying to change something
+you can't control."
+Noah began crying.
+His father hugged him.
+And then he whispered:
+"Live your life, son. Don't spend it waiting for me."
+A few moments later, he disappeared.
+This time, Noah knew he wasn't coming back.
+Chapter 12: The Photograph
+Three months passed.
+Noah returned to school.
+Sophie became his best friend again, although she insisted that she had always been
+his best friend.
+Dr. Vale was arrested, but he was allowed to receive visits from Sophie.
+He spent the rest of his life trying to make amends.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 13
+Rerank score: -1.532832145690918
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 4
+
+FULL CHUNK TEXT:
+Sophie whispered, "That's impossible."
+The letter had described it perfectly.
+Noah approached the door.
+There was no handle.
+Only a small metal plate with seven numbers:
+2 0 1 6 1 1 2 8.
+His birthday.
+He pressed the numbers.
+Nothing happened.
+Then Sophie noticed something written on the wall.
+Time remembers what people forget.
+Noah thought about the sentence.
+Then he remembered the date on the letter.
+November 28, 2036.
+He typed it.
+The red door opened.
+Behind it was a staircase descending into darkness.
+Sophie grabbed his arm.
+"Noah, I don't think we should go down there."
+He looked at her.
+"Why?"
+She hesitated.
+"I don't know. I just have a bad feeling."
+But Noah was already walking.
+And Sophie followed.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 14
+Rerank score: -2.319688081741333
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 22
+
+FULL CHUNK TEXT:
+his best friend.
+Dr. Vale was arrested, but he was allowed to receive visits from Sophie.
+He spent the rest of his life trying to make amends.
+And Noah's mother finally told him everything about his father.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 15
+Rerank score: -2.9517946243286133
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 11
+
+FULL CHUNK TEXT:
+It was a man's voice.
+Friendly.
+Calm.
+Almost fatherly.
+"Please open the door."
+Sophie went pale.
+"That's him."
+"Your father?"
+She nodded.
+The older Noah appeared on the screen again.
+"Listen to me. You have to leave. Now."
+"How?" Noah shouted.
+"There's a maintenance tunnel behind the generator."
+Noah and Sophie ran.
+But before they reached the tunnel, the laboratory door opened.
+A man stepped inside.
+He wore a black suit.
+His hair was grey.
+He looked tired but kind.
+Dr. Adrian Vale.
+He smiled when he saw Sophie.
+"My daughter."
+Sophie stepped backward.
+"Stay away from me."
+The scientist sighed.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 16
+Rerank score: -2.0890936851501465
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 12
+
+FULL CHUNK TEXT:
+"Still angry?"
+"You destroyed everything."
+"I am trying to fix everything."
+"You killed people!"
+"I am trying to bring someone back!"
+His voice became louder.
+Then he looked at Noah.
+"Ah. The boy."
+Noah raised a metal rod.
+"Where's my father?"
+Dr. Vale smiled.
+"Your father made a terrible mistake."
+"Where is he?"
+"Somewhere between yesterday and tomorrow."
+The scientist raised a small device.
+A bright blue light filled the room.
+Noah felt the floor disappear beneath his feet.
+And everything went black.
+Chapter 7: Between Yesterday and Tomorrow
+Noah woke up in a strange place.
+There was no sky.
+No ground.
+Only an endless white space filled with floating photographs.
+Some showed moments from his childhood.
+Some showed moments that hadn't happened yet.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 17
+Rerank score: -6.349254608154297
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 8
+
+FULL CHUNK TEXT:
+"Then we have to save him."
+The older Noah shook his head.
+"That's exactly what I did."
+"What happened?"
+"I failed."
+The screen went dark.
+Then another video appeared.
+It showed an enormous explosion.
+The entire town of Bellhaven was disappearing.
+Buildings turned into dust.
+The ocean rose into the sky.
+And in the middle of it all stood Noah.
+Older Noah whispered:
+"That is the future we're trying to prevent."
+Chapter 5: Sophie Knows Something
+After the video ended, Noah turned toward Sophie.
+"Did you know about this?"
+She looked down.
+"Noah..."
+"Did you?"
+She took a deep breath.
+Then she said something he never expected.
+"My name isn't Sophie."
+Noah stared at her.
+"What?"
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 18
+Rerank score: -0.8731849789619446
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 14
+
+FULL CHUNK TEXT:
+"Why did you leave me?"
+His father looked down.
+"I thought I was saving you."
+Noah wiped his eyes.
+"Everyone keeps saying they're protecting me. Nobody ever asks what I want."
+His father smiled sadly.
+"You sound just like your mother."
+Then he explained the truth.
+Dr. Vale's daughter had not actually died in 2016.
+She had survived the accident.
+But she had been trapped in a coma.
+Dr. Vale couldn't accept that he might lose her.
+So he had spent years trying to change the past.
+The tragedy was that the more he changed, the more people disappeared from
+reality.
+And now he intended to reset the entire timeline.
+Even if it meant erasing everyone.
+Including Noah.
+Chapter 8: The Impossible Choice
+Noah's father showed him two glowing doors.
+One was blue.
+The other was red.
+"The blue door takes you home," he explained.
+"The red door takes you to the heart of the Chronos Engine."
+"What's behind it?"
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 19
+Rerank score: -3.7266173362731934
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 18
+
+FULL CHUNK TEXT:
+"That's horrible."
+"Yes."
+The older Noah looked at him.
+"Now we need to show him."
+Chapter 10: The Last Seven Minutes
+Noah returned to the laboratory.
+Only seven minutes remained before the Chronos Engine activated.
+Sophie was tied to a chair.
+Dr. Vale stood beside the machine.
+The scientist looked at Noah.
+"You're back."
+Noah stepped forward.
+"I know why you're doing this."
+"Then you understand."
+"No. I understand that you're scared."
+Dr. Vale laughed.
+"You are too young to understand loss."
+"Maybe. But I know what it's like to miss someone."
+Noah showed him a photograph.
+It was a picture of Sophie and her father from when she was little.
+Both were smiling.
+Dr. Vale stared at it.
+Then Noah activated the screen.
+The future appeared.
+The ruined world.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 20
+Rerank score: -2.2251362800598145
+Final rank: None
+Source: THE BOY WHO RECEIVED A LETTER FROM HIS FUTURE SELF.pdf
+Page: 19
+
+FULL CHUNK TEXT:
+The empty streets.
+The dead ocean.
+The lonely scientist.
+Dr. Vale stepped backward.
+"No..."
+"You wanted to save your daughter," Noah said. "But look what happens if you keep
+going."
+The scientist shook his head.
+"That's not real."
+"It is."
+"I can fix it!"
+"No, you can't!"
+The Chronos Engine began glowing.
+A warning sounded.
+TIME FRACTURE INEVITABLE.
+Sophie struggled against her restraints.
+"Noah! The emergency switch!"
+Noah turned.
+There was a large red lever beside the machine.
+He ran toward it.
+But Dr. Vale grabbed him.
+"Don't!"
+The two struggled.
+The machine began shaking.
+Then Noah's father appeared.
+He stepped through a glowing portal.
+
+----------------------------------------------------------------------------------------------------

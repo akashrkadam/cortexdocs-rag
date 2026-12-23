@@ -3,16 +3,31 @@ from sentence_transformers import CrossEncoder
 
 
 class ChunkReranker:
+    """Rerank retrieved document chunks using a Cross-Encoder model."""
 
     def __init__(
         self,
         model_name="cross-encoder/ms-marco-MiniLM-L-6-v2"
     ):
+        """
+        Initialize the Cross-Encoder model.
+
+        Args:
+            model_name: Hugging Face Cross-Encoder model identifier.
+        """
         self.model = CrossEncoder(model_name)
 
     def score_chunks(self, question, chunks):
-        """Score and rank every candidate without truncating the results."""
+        """
+        Score and rank every candidate without truncating results.
 
+        Args:
+            question: User's search query.
+            chunks: Candidate document chunks.
+
+        Returns:
+            All chunks sorted by Cross-Encoder relevance score.
+        """
         if not chunks:
             return []
 
@@ -44,8 +59,17 @@ class ChunkReranker:
         return scored_chunks
 
     def rerank(self, question, chunks, top_k=5):
-        """Return only the highest-ranked chunks."""
+        """
+        Return the highest-ranked chunks.
 
+        Args:
+            question: User's search query.
+            chunks: Candidate document chunks.
+            top_k: Maximum number of chunks to return.
+
+        Returns:
+            Top-ranked chunks.
+        """
         if top_k <= 0:
             return []
 

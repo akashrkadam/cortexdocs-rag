@@ -3,7 +3,6 @@ from unittest.mock import patch, MagicMock
 
 from src.ingestion import load_pdf_pages
 
-
 def create_mock_pdf(pages):
     reader = MagicMock()
     reader.pages = []

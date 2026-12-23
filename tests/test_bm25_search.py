@@ -1,6 +1,5 @@
 from src.bm25_search import BM25Index, tokenize
 
-
 def sample_chunks():
     return [
         {

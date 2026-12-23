@@ -1,6 +1,5 @@
 from src.hybrid_search import reciprocal_rank_fusion
 
-
 def make_chunk(chunk_id, text):
     return {
         "text": text,

@@ -1,0 +1,444 @@
+QUESTION ID: ML09
+QUESTION: How are decision trees described in the book?
+EXPECTED PAGES: {('Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf', 84)}
+====================================================================================================
+
+Candidate rank: 1
+Rerank score: 2.117340564727783
+Final rank: 4
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 88
+
+FULL CHUNK TEXT:
+Figure 2-26. Decision boundary of tree with depth 9 (left) and part of the corresponding
+tree (right); the full tree is quite large and hard to visualize
+A prediction on a new data point is made by checking which region of the partition
+of the feature space the point lies in, and then predicting the majority target (or the
+single target in the case of pure leaves) in that region. The region can be found by
+traversing the tree from the root and going left or right, depending on whether the
+test is fulfilled or not.
+It is also possible to use trees for regression tasks, using exactly the same technique.
+To make a prediction, we traverse the tree based on the tests in each node and find
+the leaf the new data point falls into. The output for this data point is the mean target
+of the training points in this leaf.
+Controlling complexity of decision trees
+Typically, building a tree as described here and continuing until all leaves are pure
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 2
+Rerank score: 3.016253709793091
+Final rank: 2
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 88
+
+FULL CHUNK TEXT:
+Controlling complexity of decision trees
+Typically, building a tree as described here and continuing until all leaves are pure
+leads to models that are very complex and highly overfit to the training data. The
+presence of pure leaves mean that a tree is 100% accurate on the training set; each
+data point in the training set is in a leaf that has the correct majority class. The over‐
+fitting can be seen on the left of Figure 2-26. You can see the regions determined to
+belong to class 1 in the middle of all the points belonging to class 0. On the other
+hand, there is a small strip predicted as class 0 around the point belonging to class 0
+to the very right. This is not how one would imagine the decision boundary to look,
+and the decision boundary focuses a lot on single outlier points that are far away
+from the other points in that class.
+There are two common strategies to prevent overfitting: stopping the creation of the
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 3
+Rerank score: 1.8813568353652954
+Final rank: 5
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 97
+
+FULL CHUNK TEXT:
+max_depth, max_leaf_nodes, or min_samples_leaf—is sufficient to prevent overfit‐
+ting.
+Decision trees have two advantages over many of the algorithms we’ve discussed so
+far: the resulting model can easily be visualized and understood by nonexperts (at
+least for smaller trees), and the algorithms are completely invariant to scaling of the
+data. As each feature is processed separately, and the possible splits of the data don’t
+depend on scaling, no preprocessing like normalization or standardization of features
+is needed for decision tree algorithms. In particular, decision trees work well when
+you have features that are on completely different scales, or a mix of binary and con‐
+tinuous features.
+The main downside of decision trees is that even with the use of pre-pruning, they
+tend to overfit and provide poor generalization performance. Therefore, in most
+applications, the ensemble methods we discuss next are usually used in place of a sin‐
+gle decision tree.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 4
+Rerank score: -0.6279518604278564
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 96
+
+FULL CHUNK TEXT:
+learned the whole dataset by heart. However, once we leave the data range for which
+the model has data, the model simply keeps predicting the last known point. The tree
+has no ability to generate “new” responses, outside of what was seen in the training
+data. This shortcoming applies to all models based on trees.9
+Strengths, weaknesses, and parameters
+As discussed earlier, the parameters that control model complexity in decision trees
+are the pre-pruning parameters that stop the building of the tree before it is fully
+developed. Usually, picking one of the pre-pruning strategies—setting either
+82 | Chapter 2: Supervised Learning
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 5
+Rerank score: -1.4523279666900635
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 234
+
+FULL CHUNK TEXT:
+Binning, Discretization, Linear Models, and Trees
+The best way to represent data depends not only on the semantics of the data, but also
+on the kind of model you are using. Linear models and tree-based models (such as
+decision trees, gradient boosted trees, and random forests), two large and very com‐
+monly used families, have very different properties when it comes to how they work
+with different feature representations. Let’s go back to the wave regression dataset that
+we used in Chapter 2. It has only a single input feature. Here is a comparison of a
+linear regression model and a decision tree regressor on this dataset (see Figure 4-1):
+In[11]:
+from sklearn.linear_model import LinearRegression
+from sklearn.tree import DecisionTreeRegressor
+X, y = mglearn.datasets.make_wave(n_samples=100)
+line = np.linspace(-3, 3, 1000, endpoint=False).reshape(-1, 1)
+reg = DecisionTreeRegressor(min_samples_split=3).fit(X, y)
+plt.plot(line, reg.predict(line), label="decision tree")
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 6
+Rerank score: 3.2488067150115967
+Final rank: 1
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 98
+
+FULL CHUNK TEXT:
+'c', 'd']. A possible bootstrap sample would be ['b', 'd', 'd', 'c']. Another
+possible sample would be ['d', 'a', 'd', 'a'].
+Next, a decision tree is built based on this newly created dataset. However, the algo‐
+rithm we described for the decision tree is slightly modified. Instead of looking for
+the best test for each node, in each node the algorithm randomly selects a subset of
+the features, and it looks for the best possible test involving one of these features. The
+number of features that are selected is controlled by the max_features parameter.
+This selection of a subset of features is repeated separately in each node, so that each
+node in a tree can make a decision using a different subset of the features.
+The bootstrap sampling leads to each decision tree in the random forest being built
+on a slightly different dataset. Because of the selection of features in each node, each
+split in each tree operates on a different subset of features. Together, these two mech‐
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 7
+Rerank score: -7.875308036804199
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 99
+
+FULL CHUNK TEXT:
+their aggregate prediction as made by the forest (Figure 2-33):
+In[69]:
+fig, axes = plt.subplots(2, 3, figsize=(20, 10))
+for i, (ax, tree) in enumerate(zip(axes.ravel(), forest.estimators_)):
+    ax.set_title("Tree {}".format(i))
+    mglearn.plots.plot_tree_partition(X_train, y_train, tree, ax=ax)
+mglearn.plots.plot_2d_separator(forest, X_train, fill=True, ax=axes[-1, -1],
+                                alpha=.4)
+axes[-1, -1].set_title("Random Forest")
+mglearn.discrete_scatter(X_train[:, 0], X_train[:, 1], y_train)
+You can clearly see that the decision boundaries learned by the five trees are quite dif‐
+ferent. Each of them makes some mistakes, as some of the training points that are
+plotted here were not actually included in the training sets of the trees, due to the
+bootstrap sampling.
+The random forest overfits less than any of the trees individually, and provides a
+much more intuitive decision boundary. In any real application, we would use many
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 8
+Rerank score: -10.17160701751709
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 99
+
+FULL CHUNK TEXT:
+label. The probabilities predicted by all the trees are averaged, and the class with the
+highest probability is predicted.
+Analyzing random forests.    Let’s apply a random forest consisting of five trees to the
+two_moons dataset we studied earlier:
+In[68]:
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.datasets import make_moons
+X, y = make_moons(n_samples=100, noise=0.25, random_state=3)
+X_train, X_test, y_train, y_test = train_test_split(X, y, stratify=y,
+                                                    random_state=42)
+forest = RandomForestClassifier(n_estimators=5, random_state=2)
+forest.fit(X_train, y_train)
+The trees that are built as part of the random forest are stored in the estimator_
+attribute. Let’s visualize the decision boundaries learned by each tree, together with
+their aggregate prediction as made by the forest (Figure 2-33):
+In[69]:
+fig, axes = plt.subplots(2, 3, figsize=(20, 10))
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 9
+Rerank score: 2.8479998111724854
+Final rank: 3
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 85
+
+FULL CHUNK TEXT:
+Figure 2-22. A decision tree to distinguish among several animals
+In this illustration, each node in the tree either represents a question or a terminal
+node (also called a leaf) that contains the answer. The edges connect the answers to a
+question with the next question you would ask.
+In machine learning parlance, we built a model to distinguish between four classes of
+animals (hawks, penguins, dolphins, and bears) using the three features “has feath‐
+ers,” “can fly,” and “has fins.” Instead of building these models by hand, we can learn
+them from data using supervised learning.
+Building decision trees
+Let’s go through the process of building a decision tree for the 2D classification data‐
+set shown in Figure 2-23. The dataset consists of two half-moon shapes, with each
+class consisting of 75 data points. We will refer to this dataset as two_moons.
+Learning a decision tree means learning the sequence of if/else questions that gets us
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 10
+Rerank score: -2.7890214920043945
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 102
+
+FULL CHUNK TEXT:
+As described earlier, max_features determines how random each tree is, and a
+smaller max_features reduces overfitting. In general, it’s a good rule of thumb to use
+the default values: max_features=sqrt(n_features) for classification and max_fea
+tures=log2(n_features) for regression. Adding max_features or max_leaf_nodes
+might sometimes improve performance. It can also drastically reduce space and time
+requirements for training and prediction.
+Gradient boosted regression trees (gradient boosting machines)
+The gradient boosted regression tree is another ensemble method that combines mul‐
+tiple decision trees to create a more powerful model. Despite the “regression” in the
+name, these models can be used for regression and classification. In contrast to the
+random forest approach, gradient boosting works by building trees in a serial man‐
+ner, where each tree tries to correct the mistakes of the previous one. By default, there
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 11
+Rerank score: -0.578439474105835
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 87
+
+FULL CHUNK TEXT:
+Figure 2-24. Decision boundary of tree with depth 1 (left) and corresponding tree (right)
+Figure 2-25. Decision boundary of tree with depth 2 (left) and corresponding decision
+tree (right)
+This recursive process yields a binary tree of decisions, with each node containing a
+test. Alternatively, you can think of each test as splitting the part of the data that is
+currently being considered along one axis. This yields a view of the algorithm as
+building a hierarchical partition. As each test concerns only a single feature, the
+regions in the resulting partition always have axis-parallel boundaries.
+The recursive partitioning of the data is repeated until each region in the partition
+(each leaf in the decision tree) only contains a single target value (a single class or a
+single regression value). A leaf of the tree that contains data points that all share the
+same target value is called pure. The final partitioning for this dataset is shown in
+Figure 2-26.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 12
+Rerank score: -1.90267813205719
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 90
+
+FULL CHUNK TEXT:
+dot_graph = f.read()
+graphviz.Source(dot_graph)
+Figure 2-27. Visualization of the decision tree built on the Breast Cancer dataset
+76 | Chapter 2: Supervised Learning
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 13
+Rerank score: -7.263911724090576
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 10
+
+FULL CHUNK TEXT:
+Navigating This Book
+This book is organized roughly as follows:
+• Chapter 1 introduces the fundamental concepts of machine learning and its
+applications, and describes the setup we will be using throughout the book.
+• Chapters 2 and 3 describe the actual machine learning algorithms that are most
+widely used in practice, and discuss their advantages and shortcomings.
+• Chapter 4 discusses the importance of how we represent data that is processed by
+machine learning, and what aspects of the data to pay attention to.
+• Chapter 5 covers advanced methods for model evaluation and parameter tuning,
+with a particular focus on cross-validation and grid search.
+• Chapter 6 explains the concept of pipelines for chaining models and encapsulat‐
+ing your workflow.
+• Chapter 7 shows how to apply the methods described in earlier chapters to text
+data, and introduces some text-specific processing techniques.
+• Chapter 8 offers a high-level overview, and includes references to more advanced
+topics.
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 14
+Rerank score: 0.7421491742134094
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 85
+
+FULL CHUNK TEXT:
+Learning a decision tree means learning the sequence of if/else questions that gets us
+to the true answer most quickly. In the machine learning setting, these questions are
+called tests (not to be confused with the test set, which is the data we use to test to see
+how generalizable our model is). Usually data does not come in the form of binary
+yes/no features as in the animal example, but is instead represented as continuous
+features such as in the 2D dataset shown in Figure 2-23. The tests that are used on
+continuous data are of the form “Is feature i larger than value a?”
+Supervised Machine Learning Algorithms | 71
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 15
+Rerank score: 0.5704208016395569
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 101
+
+FULL CHUNK TEXT:
+very powerful, often work well without heavy tuning of the parameters, and don’t
+require scaling of the data.
+Essentially, random forests share all of the benefits of decision trees, while making up
+for some of their deficiencies. One reason to still use decision trees is if you need a
+compact representation of the decision-making process. It is basically impossible to
+interpret tens or hundreds of trees in detail, and trees in random forests tend to be
+deeper than decision trees (because of the use of feature subsets). Therefore, if you
+need to summarize the prediction making in a visual way to nonexperts, a single
+decision tree might be a better choice. While building random forests on large data‐
+sets might be somewhat time consuming, it can be parallelized across multiple CPU
+Supervised Machine Learning Algorithms | 87
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 16
+Rerank score: -1.3970363140106201
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 86
+
+FULL CHUNK TEXT:
+Figure 2-23. Two-moons dataset on which the decision tree will be built
+To build a tree, the algorithm searches over all possible tests and finds the one that is
+most informative about the target variable. Figure 2-24 shows the first test that is
+picked. Splitting the dataset vertically at x[1]=0.0596 yields the most information; it
+best separates the points in class 1 from the points in class 2. The top node, also called
+the root, represents the whole dataset, consisting of 75 points belonging to class 0 and
+75 points belonging to class 1. The split is done by testing whether x[1] <= 0.0596,
+indicated by a black line. If the test is true, a point is assigned to the left node, which
+contains 2 points belonging to class 0 and 32 points belonging to class 1. Otherwise
+the point is assigned to the right node, which contains 48 points belonging to class 0
+and 18 points belonging to class 1. These two nodes correspond to the top and bot‐
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 17
+Rerank score: -0.25585418939590454
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 93
+
+FULL CHUNK TEXT:
+Figure 2-29. A two-dimensional dataset in which the feature on the y-axis has a nonmo‐
+notonous relationship with the class label, and the decision boundaries found by a deci‐
+sion tree
+Figure 2-30. Decision tree learned on the data shown in Figure 2-29
+The plot shows a dataset with two features and two classes. Here, all the information
+is contained in X[1], and X[0] is not used at all. But the relation between X[1] and
+Supervised Machine Learning Algorithms | 79
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 18
+Rerank score: 1.1119256019592285
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 97
+
+FULL CHUNK TEXT:
+applications, the ensemble methods we discuss next are usually used in place of a sin‐
+gle decision tree.
+Ensembles of Decision Trees
+Ensembles are methods that combine multiple machine learning models to create
+more powerful models. There are many models in the machine learning literature
+that belong to this category, but there are two ensemble models that have proven to
+be effective on a wide range of datasets for classification and regression, both of
+which use decision trees as their building blocks: random forests and gradient boos‐
+ted decision trees.
+Random forests
+As we just observed, a main drawback of decision trees is that they tend to overfit the
+training data. Random forests are one way to address this problem. A random forest
+is essentially a collection of decision trees, where each tree is slightly different from
+the others. The idea behind random forests is that each tree might do a relatively
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 19
+Rerank score: -8.625844955444336
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 98
+
+FULL CHUNK TEXT:
+means that the trees in the random forest will be quite different, and that each tree
+might need to be very deep in order to fit the data well.
+To make a prediction using the random forest, the algorithm first makes a prediction
+for every tree in the forest. For regression, we can average these results to get our final
+prediction. For classification, a “soft voting” strategy is used. This means each algo‐
+rithm makes a “soft” prediction, providing a probability for each possible output
+84 | Chapter 2: Supervised Learning
+
+----------------------------------------------------------------------------------------------------
+
+Candidate rank: 20
+Rerank score: -10.932168960571289
+Final rank: None
+Source: Introduction to Machine Learning with Python ( PDFDrive.com )-min(1).pdf
+Page: 316
+
+FULL CHUNK TEXT:
+7 We highly recommend Foster Provost and Tom Fawcett’s book Data Science for Business (O’Reilly) for more
+information on this topic.
+In[70]:
+from sklearn.metrics.scorer import SCORERS
+print("Available scorers:\n{}".format(sorted(SCORERS.keys())))
+Out[70]:
+Available scorers:
+['accuracy', 'adjusted_rand_score', 'average_precision', 'f1', 'f1_macro',
+ 'f1_micro', 'f1_samples', 'f1_weighted', 'log_loss', 'mean_absolute_error',
+ 'mean_squared_error', 'median_absolute_error', 'precision', 'precision_macro',
+ 'precision_micro', 'precision_samples', 'precision_weighted', 'r2', 'recall',
+ 'recall_macro', 'recall_micro', 'recall_samples', 'recall_weighted', 'roc_auc']
+Summary and Outlook
+In this chapter we discussed cross-validation, grid search, and evaluation metrics, the
+cornerstones of evaluating and improving machine learning algorithms. The tools
+described in this chapter, together with the algorithms described in Chapters 2 and 3,
+
+----------------------------------------------------------------------------------------------------

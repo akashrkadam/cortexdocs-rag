@@ -118,6 +118,7 @@ def health_check():
     }
 
 
+
 @app.post("/chat", response_model=ChatResponse)
 def chat(request: ChatRequest):
     if app.state.rag is None:
@@ -127,11 +128,27 @@ def chat(request: ChatRequest):
         )
 
     history = [message.model_dump() for message in request.history]
+
     try:
         result = app.state.rag.answer(
             question=request.question,
             history=history
         )
+
+    except requests.exceptions.Timeout:
+        logger.exception("RAG request timed out")
+        raise HTTPException(
+            status_code=504,
+            detail="The AI service timed out. Please try again."
+        )
+
+    except requests.exceptions.RequestException:
+        logger.exception("Could not connect to Ollama")
+        raise HTTPException(
+            status_code=503,
+            detail="The AI model is unavailable. Check that Ollama is running."
+        )
+
     except Exception:
         logger.exception("RAG request failed")
         raise HTTPException(

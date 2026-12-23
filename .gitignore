@@ -16,3 +16,6 @@ data/pdfs
 # Temporary files
 *.log
 .pytest_cache/
+
+# Evaluation database (generated locally)
+chroma_db_evaluation/
